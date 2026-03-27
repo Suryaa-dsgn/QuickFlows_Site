@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quickflows.ai — Website Build Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-bg:#F9F8FF; --color-ink:#0A0A0A; --color-ink-muted:#6B6B6B;
+  --color-ink-faint:#A0A0A0; --color-brand:#6B3FA0; --color-surface:#FFFFFF;
+  --color-border:rgba(107,63,160,0.08); --color-grid:rgba(107,63,160,0.04);
+  --font-display:'Instrument Serif',Georgia,serif; --font-ui:'Geist',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-ui);background-color:var(--color-bg);background-image:linear-gradient(var(--color-grid) 1px,transparent 1px),linear-gradient(90deg,var(--color-grid) 1px,transparent 1px);background-size:44px 44px;color:var(--color-ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.65;}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh;max-width:1440px;margin:0 auto;}
+.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;padding:28px 0 28px 24px;border-right:1px solid var(--color-border);background:rgba(249,248,255,0.92);backdrop-filter:blur(20px);}
+.sidebar-logo{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.sidebar-logo-mark{width:26px;height:26px;background:var(--color-ink);border-radius:6px;display:flex;align-items:center;justify-content:center;}
+.sidebar-logo-name{font-size:13px;font-weight:600;letter-spacing:-0.02em;}
+.sidebar-tag{font-size:10px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-brand);background:rgba(107,63,160,0.07);border:1px solid rgba(107,63,160,0.15);padding:3px 9px;border-radius:999px;display:inline-block;margin-bottom:24px;margin-left:34px;}
+.nav-group-label{font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--color-ink-faint);padding:0 8px;margin:18px 0 5px;display:block;}
+.nav-link{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:7px;font-size:12px;color:var(--color-ink-muted);text-decoration:none;cursor:pointer;transition:background .12s,color .12s;line-height:1.4;}
+.nav-link:hover{background:rgba(107,63,160,0.06);color:var(--color-ink);}
+.nav-link.active{background:rgba(107,63,160,0.08);color:var(--color-brand);font-weight:500;border-left:2px solid var(--color-brand);padding-left:6px;}
+.nav-dot{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:0.4;flex-shrink:0;}
+.main{padding:48px 56px;max-width:1000px;}
+.doc-header{margin-bottom:64px;padding-bottom:40px;border-bottom:1px solid var(--color-border);}
+.doc-eyebrow{font-size:11px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--color-brand);margin-bottom:14px;}
+.doc-title{font-family:var(--font-display);font-size:clamp(32px,4vw,52px);font-weight:400;letter-spacing:-0.025em;line-height:1.06;color:var(--color-ink);margin-bottom:18px;}
+.doc-title em{font-style:italic;color:var(--color-brand);}
+.doc-subtitle{font-size:15px;color:var(--color-ink-muted);max-width:560px;line-height:1.7;}
+.section{margin-bottom:80px;scroll-margin-top:32px;}
+.section-header{margin-bottom:32px;padding-bottom:18px;border-bottom:1px solid var(--color-border);}
+.section-num{font-size:11px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--color-ink-faint);margin-bottom:6px;}
+.section-title{font-family:var(--font-display);font-size:clamp(22px,2.5vw,32px);font-weight:400;letter-spacing:-0.02em;color:var(--color-ink);line-height:1.1;}
+.section-desc{font-size:14px;color:var(--color-ink-muted);margin-top:8px;max-width:600px;}
+h3.sub{font-family:var(--font-ui);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--color-ink);margin:28px 0 12px;}
+p{font-size:14px;color:var(--color-ink-muted);line-height:1.7;margin-bottom:14px;}
+p strong{color:var(--color-ink);font-weight:600;}
+.section-row{border:1px solid var(--color-border);border-radius:14px;margin-bottom:12px;overflow:hidden;}
+.section-row-header{padding:14px 18px;background:var(--color-surface);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(107,63,160,0.05);}
+.section-row-num{font-size:11px;font-weight:700;color:var(--color-brand);background:rgba(107,63,160,0.07);border-radius:6px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Courier New',monospace;}
+.section-row-name{font-size:13px;font-weight:600;color:var(--color-ink);flex:1;margin-left:12px;}
+.section-row-tag{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.05em;color:var(--color-ink-muted);background:var(--color-bg);border:1px solid var(--color-border);border-radius:6px;padding:2px 8px;}
+.section-row-body{padding:20px;background:var(--color-surface);}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+.detail-card{background:var(--color-bg);border:1px solid var(--color-border);border-radius:10px;padding:14px 16px;}
+.detail-card.full{grid-column:1/-1;}
+.detail-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--color-brand);margin-bottom:8px;}
+.detail-value{font-size:13px;color:var(--color-ink-muted);line-height:1.6;}
+.detail-value strong{color:var(--color-ink);}
+.anim-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;color:#5B21B6;background:#EDE9FE;border-radius:6px;padding:3px 9px;margin:3px 3px 3px 0;}
+.mockup-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;color:#0C63A4;background:#E8F4FD;border-radius:6px;padding:3px 9px;margin:3px 3px 3px 0;}
+.code-block{background:#0A0A0A;color:#E5E7EB;border-radius:10px;padding:16px 20px;font-family:'Courier New',monospace;font-size:12px;line-height:1.7;margin:12px 0;overflow-x:auto;}
+.code-block .c{color:#6B7280;}.code-block .v{color:#FCA5A5;}.code-block .k{color:#C4B5FD;}.code-block .s{color:#6EE7B7;}.code-block .p{color:#93C5FD;}
+.callout{background:rgba(107,63,160,0.04);border:1px solid rgba(107,63,160,0.12);border-left:3px solid var(--color-brand);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;font-size:13px;color:var(--color-ink-muted);line-height:1.6;}
+.callout strong{color:var(--color-brand);}
+.rules-table{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0;}
+.rules-table th{text-align:left;font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-ink-faint);padding:8px 12px;border-bottom:1px solid var(--color-border);}
+.rules-table td{padding:10px 12px;border-bottom:1px solid rgba(107,63,160,0.04);vertical-align:top;line-height:1.5;color:var(--color-ink-muted);}
+.rules-table tr:last-child td{border-bottom:none;}
+.rules-table td:first-child{color:var(--color-ink);font-weight:500;}
+.page-map{display:flex;flex-direction:column;gap:4px;margin:16px 0;padding:16px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:12px;}
+.page-map-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:var(--color-bg);border:1px solid var(--color-border);}
+.pm-num{font-size:11px;font-weight:600;color:var(--color-brand);font-family:'Courier New',monospace;width:180px;flex-shrink:0;}
+.pm-name{font-size:13px;font-weight:600;color:var(--color-ink);flex:1;}
+.pm-note{font-size:11px;color:var(--color-ink-faint);}
+.divider{height:1px;background:var(--color-border);margin:28px 0;}
+.resp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+.resp-card{border-radius:10px;padding:14px 16px;border:1px solid var(--color-border);}
+.resp-card.desktop{background:rgba(107,63,160,0.03);}
+.resp-card.mobile{background:rgba(245,158,11,0.03);border-color:rgba(245,158,11,0.15);}
+.resp-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;}
+.resp-card.desktop .resp-label{color:var(--color-brand);}
+.resp-card.mobile .resp-label{color:#B45309;}
+.resp-list{font-size:12px;color:var(--color-ink-muted);line-height:1.8;}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-mark"><svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M10 3C10 3 16 7.5 16 12C16 15.3 13.3 18 10 18" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="10" r="2.5" fill="white"/></svg></div>
+    <span class="sidebar-logo-name">Quickflows.ai</span>
+  </div>
+  <span class="sidebar-tag">Website Build Plan</span>
+  <span class="nav-group-label">Overview</span>
+  <a class="nav-link" href="#overview"><span class="nav-dot"></span>Project Overview</a>
+  <a class="nav-link" href="#tech-stack"><span class="nav-dot"></span>Tech Stack</a>
+  <a class="nav-link" href="#site-map"><span class="nav-dot"></span>Full Site Map</a>
+  <a class="nav-link" href="#global-system"><span class="nav-dot"></span>Global Motion System</a>
+  <span class="nav-group-label">Homepage Sections</span>
+  <a class="nav-link" href="#s01"><span class="nav-dot"></span>S01 — Navigation</a>
+  <a class="nav-link" href="#s02"><span class="nav-dot"></span>S02 — Hero</a>
+  <a class="nav-link" href="#s03"><span class="nav-dot"></span>S03 — Logo Marquee</a>
+  <a class="nav-link" href="#s04"><span class="nav-dot"></span>S04 — Platform Overview</a>
+  <a class="nav-link" href="#s05"><span class="nav-dot"></span>S05 — Workforce Agents</a>
+  <a class="nav-link" href="#s06"><span class="nav-dot"></span>S06 — Financial Agents</a>
+  <a class="nav-link" href="#s07"><span class="nav-dot"></span>S07 — How It Works</a>
+  <a class="nav-link" href="#s08"><span class="nav-dot"></span>S08 — Stats</a>
+  <a class="nav-link" href="#s09"><span class="nav-dot"></span>S09 — Industries</a>
+  <a class="nav-link" href="#s10"><span class="nav-dot"></span>S10 — Testimonials</a>
+  <a class="nav-link" href="#s11"><span class="nav-dot"></span>S11 — Pre-footer CTA</a>
+  <a class="nav-link" href="#s12"><span class="nav-dot"></span>S12 — Footer</a>
+  <span class="nav-group-label">Other Pages</span>
+  <a class="nav-link" href="#p-workforce"><span class="nav-dot"></span>Workforce Vertical</a>
+  <a class="nav-link" href="#p-financial"><span class="nav-dot"></span>Financial Vertical</a>
+  <a class="nav-link" href="#p-agent"><span class="nav-dot"></span>Agent Detail (x11)</a>
+  <span class="nav-group-label">Assets</span>
+  <a class="nav-link" href="#mockup-list"><span class="nav-dot"></span>All Mockups Required</a>
+  <a class="nav-link" href="#responsive"><span class="nav-dot"></span>Responsive Breakpoints</a>
+</aside>
+<main class="main">
+
+<div class="doc-header">
+  <div class="doc-eyebrow">Quickflows.ai — Implementation Brief</div>
+  <h1 class="doc-title">Website Build Plan —<br><em>Complete Section Guide</em></h1>
+  <p class="doc-subtitle">End-to-end specification for every page, section, animation, content block, product mockup, and responsive behaviour. Hand this directly to Claude Code alongside the Brand Guidelines and Animation Playbook.</p>
+</div>
+
+<!-- OVERVIEW -->
+<section class="section" id="overview">
+  <div class="section-header">
+    <div class="section-num">00</div>
+    <h2 class="section-title">Project Overview</h2>
+  </div>
+  <div class="detail-grid">
+    <div class="detail-card"><div class="detail-label">Goal</div><div class="detail-value">Complete revamp of quickflows.ai — replacing the existing site with a premium, editorial, multi-product platform website covering all 11 AI agents across two verticals: Workforce Operations and Financial Operations.</div></div>
+    <div class="detail-card"><div class="detail-label">Aesthetic Benchmark</div><div class="detail-value">Dub.co · getanchor.ai · Hypermode · interfere.com · jace.ai — premium SaaS, editorial restraint, precise typography, purposeful motion.</div></div>
+    <div class="detail-card"><div class="detail-label">Design System</div><div class="detail-value"><strong>Fonts:</strong> Instrument Serif (display) + Geist (UI) · <strong>Background:</strong> #F9F8FF + 44px purple grid · <strong>Brand:</strong> #6B3FA0 — CTA only + one italic accent word per headline</div></div>
+    <div class="detail-card"><div class="detail-label">Motion Philosophy</div><div class="detail-value">Purposeful, restrained, directional. Dominant reveal: bottom-to-top. Lenis smooth scroll required. All entrance animations use cubic-bezier(0.16,1,0.3,1).</div></div>
+    <div class="detail-card full"><div class="detail-label">Non-Negotiable Brand Rules</div><div class="detail-value">No purple gradients · No two-column hero · Instrument Serif at 400 weight only · Purple in ONE CTA + ONE italic headline word per page · Max border-radius 16px on cards · All shadows use rgba(107,63,160,...) tint · 44px grid background constant throughout every page · Lenis smooth scroll on desktop</div></div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="section" id="tech-stack">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <h2 class="section-title">Tech Stack</h2>
+  </div>
+  <table class="rules-table">
+    <tr><th>Tool</th><th>Purpose</th><th>Key Config</th></tr>
+    <tr><td>Next.js 14 App Router</td><td>Framework</td><td>Server components for performance. Client components for animation sections.</td></tr>
+    <tr><td>TypeScript</td><td>Language</td><td>Strict mode. All props typed.</td></tr>
+    <tr><td>Tailwind CSS</td><td>Styling</td><td>Extend theme with brand tokens from guidelines. CSS variables for dynamic values.</td></tr>
+    <tr><td>Lenis</td><td>Smooth scroll</td><td><strong>Required.</strong> duration:1.2, smoothTouch:false. Integrate with GSAP ticker.</td></tr>
+    <tr><td>GSAP + ScrollTrigger</td><td>Scroll animations</td><td>Hero entrance, sticky scroll panels, stat counters, clip-path reveals, marquee.</td></tr>
+    <tr><td>Framer Motion</td><td>React animations</td><td>Accordions, dropdowns, modals, tabs. AnimatePresence for mount/unmount.</td></tr>
+    <tr><td>GSAP SplitText</td><td>Word/line split</td><td>Hero headline curtain reveal. Custom span wrapper if no Club license.</td></tr>
+    <tr><td>Lucide React</td><td>Icons</td><td>All icons throughout. Clean line style only.</td></tr>
+  </table>
+  <div class="callout"><strong>Performance rules:</strong> Animate only transform and opacity. Add will-change:transform on frequently-animated elements, remove after. Always check prefers-reduced-motion — skip all GSAP/Framer animations if true.</div>
+</section>
+
+<!-- SITE MAP -->
+<section class="section" id="site-map">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <h2 class="section-title">Full Site Map</h2>
+  </div>
+  <div class="page-map">
+    <div class="page-map-row"><span class="pm-num">/</span><span class="pm-name">Platform Homepage</span><span class="pm-note">Full 12-section page — primary build</span></div>
+    <div class="page-map-row"><span class="pm-num">/workforce</span><span class="pm-name">Workforce Operations Vertical</span><span class="pm-note">All 7 workforce agents</span></div>
+    <div class="page-map-row"><span class="pm-num">/financial</span><span class="pm-name">Financial Operations Vertical</span><span class="pm-note">All 4 financial agents</span></div>
+    <div class="page-map-row"><span class="pm-num">/agents/staff-burnout-prevention</span><span class="pm-name">Agent: Staff Burnout Prevention</span><span class="pm-note">Workforce</span></div>
+    <div class="page-map-row"><span class="pm-num">/agents/staffassist</span><span class="pm-name">Agent: StaffAssist</span><span class="pm-note">Workforce</span></div>
+    <div class="page-map-row"><span class="pm-num">/agents/scheduler-assist</span><span class="pm-name">Agent: Scheduler Assist</span><span class="pm-note">Workforce</span></div>
+    <div class="page-map-row"><span class="pm-num">/agents/visit-verification</span><span class="pm-name">Agent: Visit Verification</span><span class="pm-note">Workforce</span></div>
+    <div class="page-map-row"><span class="pm-num">/agents/auto-approval</span><span class="pm-name">Agent: Auto Approval</span><span class="pm-note">Workforce</span></div>
+    <div class="page-map-row"><span class="pm-num">/agents/autoswap</span><span class="pm-name">Agent: AutoSwap</span><span class="pm-note">Workforce</span></div>
+    <div class="page-map-row"><span class="pm-num">/agents/physician-credentialing</span><span class="pm-name">Agent: Physician Credentialing</span><span class="pm-note">Workforce</span></div>
+    <div class="page-map-row"><span class="pm-num">/agents/apar-matching</span><span class="pm-name">Agent: AP/AR Matching</span><span class="pm-note">Financial</span></div>
+    <div class="page-map-row"><span class="pm-num">/agents/payment-collection</span><span class="pm-name">Agent: Payment Collection</span><span class="pm-note">Financial</span></div>
+    <div class="page-map-row"><span class="pm-num">/agents/contract-compliance</span><span class="pm-name">Agent: Contract Compliance</span><span class="pm-note">Financial</span></div>
+    <div class="page-map-row"><span class="pm-num">/agents/reit-deal-qualifier</span><span class="pm-name">Agent: REIT Deal Qualifier</span><span class="pm-note">Financial</span></div>
+    <div class="page-map-row"><span class="pm-num">/industries/healthcare</span><span class="pm-name">Industry: Healthcare</span><span class="pm-note">Hospitals, Home Health, SNF, Behavioral Health</span></div>
+    <div class="page-map-row"><span class="pm-num">/industries/finance</span><span class="pm-name">Industry: Finance & Real Estate</span><span class="pm-note">REITs, RCM firms, SaaS</span></div>
+    <div class="page-map-row"><span class="pm-num">/industries/operations</span><span class="pm-name">Industry: Operations & Logistics</span><span class="pm-note">Manufacturing, Aviation, Security, Staffing</span></div>
+    <div class="page-map-row"><span class="pm-num">/contact</span><span class="pm-name">Contact / Book Demo</span><span class="pm-note">678-267-0106 · info@quickflows.ai</span></div>
+  </div>
+</section>
+
+<!-- GLOBAL MOTION -->
+<section class="section" id="global-system">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <h2 class="section-title">Global Motion System</h2>
+    <p class="section-desc">Animation tokens to be stored in motion.config.ts and imported across all components.</p>
+  </div>
+  <div class="code-block"><span class="c">// motion.config.ts</span>
+<span class="k">export const</span> <span class="p">dur</span> = { instant:<span class="v">0.08</span>, fast:<span class="v">0.20</span>, medium:<span class="v">0.45</span>, slow:<span class="v">0.75</span>, xslow:<span class="v">1.00</span> }
+<span class="k">export const</span> <span class="p">ease</span> = { primary:[<span class="v">0.16,1,0.3,1</span>], snappy:[<span class="v">0.4,0,0.2,1</span>], smooth:[<span class="v">0.25,0.1,0.25,1</span>] }
+<span class="k">export const</span> <span class="p">dist</span> = { subtle:<span class="v">8</span>, normal:<span class="v">24</span>, large:<span class="v">40</span>, hero:<span class="v">56</span> }
+<span class="k">export const</span> <span class="p">stagger</span> = { tight:<span class="v">0.05</span>, normal:<span class="v">0.08</span>, loose:<span class="v">0.12</span> }
+<span class="k">export const</span> <span class="p">trigger</span> = { standard:<span class="s">'top 85%'</span>, early:<span class="s">'top 90%'</span>, late:<span class="s">'top 70%'</span> }
+
+<span class="c">// Lenis init in layout.tsx useEffect</span>
+<span class="k">const</span> lenis = <span class="k">new</span> Lenis({ duration:<span class="v">1.2</span>, easing:(t)=>Math.min(<span class="v">1</span>,<span class="v">1.001</span>-Math.pow(<span class="v">2</span>,-<span class="v">10</span>*t)), smooth:<span class="k">true</span>, smoothTouch:<span class="k">false</span> })
+lenis.on(<span class="s">'scroll'</span>, ScrollTrigger.update)
+gsap.ticker.add((time)=>lenis.raf(time*<span class="v">1000</span>))
+
+<span class="c">// Reduced motion guard — wrap all GSAP inits</span>
+<span class="k">const</span> reduced = window.matchMedia(<span class="s">'(prefers-reduced-motion:reduce)'</span>).matches
+<span class="k">if</span>(!reduced){ initScrollAnimations() }</div>
+  <div class="callout"><strong>Scroll trigger standard:</strong> All scroll-triggered elements fire when top edge hits 85% viewport height. Use GSAP ScrollTrigger start:'top 85%' or IntersectionObserver threshold:0.15. Never trigger at 0% or 50%.</div>
+</section>
+
+<!-- HOMEPAGE HEADER -->
+<div class="section-header" style="margin-bottom:32px;">
+  <div class="section-num">—</div>
+  <h2 class="section-title">Homepage — Section-by-Section</h2>
+  <p class="section-desc">Full content, copy, animations, mockups, and responsive behaviour for all 12 sections.</p>
+</div>
+
+<!-- S01 NAV -->
+<section class="section" id="s01">
+  <div class="section-row">
+    <div class="section-row-header"><div class="section-row-num">01</div><span class="section-row-name">Navigation</span><span class="section-row-tag">Global · Sticky</span></div>
+    <div class="section-row-body">
+      <div class="detail-grid">
+        <div class="detail-card full"><div class="detail-label">Structure — 3 Zones</div><div class="detail-value"><strong>Left:</strong> Logo mark (30x30 dark rounded square) + wordmark "Quickflows.ai" (Geist 600, 15px, letter-spacing -0.025em). <strong>Centre:</strong> Products · Workforce · Financial · Industries · Pricing (Geist 400, 14px, #6B7280). <strong>Right:</strong> "Sign in" ghost + "Book a demo" CTA (#6B3FA0 bg, white text, border-radius 8px, padding 9px 18px).</div></div>
+        <div class="detail-card"><div class="detail-label">Scroll Behaviour</div><div class="detail-value">Transparent on load. After 40px scroll: background rgba(249,248,255,0.88) + backdrop-filter:blur(20px) + border-bottom rgba(107,63,160,0.08). Transition 300ms ease.</div></div>
+        <div class="detail-card"><div class="detail-label">Products Dropdown</div><div class="detail-value">Mega-dropdown: all 11 agents grouped by vertical (Workforce / Financial). Framer AnimatePresence: opacity:0 y:-8 enter/exit, 200ms snappy ease.</div></div>
+      </div>
+      <h3 class="sub">Animations</h3>
+      <span class="anim-tag">Nav glass blur on scroll (300ms background transition)</span>
+      <span class="anim-tag">Link underline slide: scaleX 0 to 1, 250ms snappy, transform-origin left</span>
+      <span class="anim-tag">Dropdown: opacity+y:-8 enter, 200ms snappy ease (Framer AnimatePresence)</span>
+      <span class="anim-tag">CTA button: translateY(-1px) + deeper shadow on hover, 150ms</span>
+      <span class="anim-tag">Mobile drawer: spring from right, stiffness:300 damping:35</span>
+      <span class="anim-tag">Hamburger icon morphs to X via SVG path transition</span>
+      <div class="divider"></div>
+      <div class="resp-grid">
+        <div class="resp-card desktop"><div class="resp-label">Desktop 1024px+</div><div class="resp-list">Full 3-zone layout · All 5 nav links · Products dropdown · Sign in + Book demo</div></div>
+        <div class="resp-card mobile"><div class="resp-label">Mobile &lt;1024px</div><div class="resp-list">Logo + hamburger only · Tap opens full-screen drawer from right · Drawer: stacked links + CTA at bottom</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S02 HERO -->
+<section class="section" id="s02">
+  <div class="section-row">
+    <div class="section-row-header"><div class="section-row-num">02</div><span class="section-row-name">Hero Section</span><span class="section-row-tag">Above Fold · First Impression</span></div>
+    <div class="section-row-body">
+      <div class="detail-grid">
+        <div class="detail-card full"><div class="detail-label">Eyebrow Pill</div><div class="detail-value">Living dot (pulse 2.5s) + "11 agents running across your operations now" · Geist 500, 12px, letter-spacing 0.04em, color #6B3FA0, bg rgba(107,63,160,0.07), border rgba(107,63,160,0.15), border-radius 999px, padding 5px 13px.</div></div>
+        <div class="detail-card full"><div class="detail-label">Hero Headline H1</div><div class="detail-value">Instrument Serif 400, clamp(52px,6.5vw,88px), letter-spacing -0.025em, line-height 1.06, centered.<br><br>"From the 6am callout<br>to the month-end close — <em style="color:#6B3FA0;font-style:italic;">handled.</em>"<br><br>Italic word "handled." in #6B3FA0 only. Two lines. No more.</div></div>
+        <div class="detail-card full"><div class="detail-label">Subheadline</div><div class="detail-value">Geist 400, 17px, line-height 1.7, #6B7280, max-width 520px, centered.<br><br>"Quickflows agents run across your workforce and your finances — catching missed shifts, flagging credential expirations, reconciling invoices, resolving disputes. Before anyone picks up a phone."</div></div>
+        <div class="detail-card"><div class="detail-label">Cycling Label</div><div class="detail-value">Small pill below subheadline, cycles every 2.8s. Vertical slide transition (current exits up, next enters from below, 300ms). Words: "Cover open shifts" → "Reconcile invoices" → "Verify credentials" → "Collect payments" → "Screen REIT deals"</div></div>
+        <div class="detail-card"><div class="detail-label">CTA Buttons</div><div class="detail-value"><strong>Primary:</strong> "Book a 20-min demo" (#6B3FA0, white, border-radius 10px, padding 13px 26px).<br><strong>Ghost:</strong> "▷ See it in action" (white bg, #374151, border 1px solid #E5E7EB, border-radius 10px).</div></div>
+        <div class="detail-card full"><div class="detail-label">Hero Product UI Panel</div><div class="detail-value">Max-width 1000px, centered below CTAs. Browser chrome: 3 colored dots (R/Y/G) + URL bar "app.quickflows.ai / operations". Dashboard: sidebar nav + "Shift Operations" header + date "Philadelphia · Today" + "Real-time" badge + 4 stat cards (Open: 0 ✓ All covered, Gaps Closed: 34, Agents Active: 3, Fill Time: 28s) + 4 shift rows with status pills (Open/Filling/Resolved) + colored agent dots (blue/amber/green). Panel style: white bg, border 1px solid #E9E3FA, border-radius 20px 20px 0 0, box-shadow layered upward.</div></div>
+      </div>
+      <h3 class="sub">Animations — GSAP Timeline (~1.2s total on page load)</h3>
+      <div class="code-block"><span class="c">// Hero entrance sequence</span>
+<span class="k">const</span> tl = gsap.timeline({ defaults:{ ease:[<span class="v">0.16,1,0.3,1</span>] }})
+tl.from(<span class="s">'.hero-eyebrow'</span>,  { y:<span class="v">20</span>, opacity:<span class="v">0</span>, duration:<span class="v">0.6</span> })
+  .from(<span class="s">'.hero-headline'</span>, { y:<span class="v">28</span>, opacity:<span class="v">0</span>, duration:<span class="v">0.8</span> }, <span class="s">'-=0.4'</span>)
+  .from(<span class="s">'.hero-subtext'</span>,  { y:<span class="v">20</span>, opacity:<span class="v">0</span>, duration:<span class="v">0.6</span> }, <span class="s">'-=0.5'</span>)
+  .from(<span class="s">'.hero-cycling'</span>,  { y:<span class="v">12</span>, opacity:<span class="v">0</span>, duration:<span class="v">0.4</span> }, <span class="s">'-=0.4'</span>)
+  .from(<span class="s">'.hero-cta'</span>,     { y:<span class="v">16</span>, opacity:<span class="v">0</span>, duration:<span class="v">0.5</span>, stagger:<span class="v">0.1</span> }, <span class="s">'-=0.4'</span>)
+  .from(<span class="s">'.hero-visual'</span>,  { y:<span class="v">32</span>, opacity:<span class="v">0</span>, duration:<span class="v">1.0</span>, scale:<span class="v">0.97</span> }, <span class="s">'-=0.3'</span>)
+
+<span class="c">// Float loop after entrance settles</span>
+animate={{ y:[<span class="v">0</span>,<span class="v">-8</span>,<span class="v">0</span>] }} transition={{ duration:<span class="v">4</span>, repeat:Infinity, ease:<span class="s">'easeInOut'</span> }}
+
+<span class="c">// Cycling label — Framer AnimatePresence mode='wait', 2800ms interval</span>
+initial={{ y:<span class="v">20</span>, opacity:<span class="v">0</span> }} animate={{ y:<span class="v">0</span>, opacity:<span class="v">1</span> }}
+exit={{ y:<span class="v">-20</span>, opacity:<span class="v">0</span> }} transition={{ duration:<span class="v">0.3</span>, ease:[<span class="v">0.4,0,0.2,1</span>] }}</div>
+      <span class="mockup-tag">M01: Operations Dashboard — shifts, stat cards, agent dots, status pills</span>
+      <span class="mockup-tag">M02: Browser chrome frame component</span>
+      <div class="divider"></div>
+      <div class="resp-grid">
+        <div class="resp-card desktop"><div class="resp-label">Desktop 1024px+</div><div class="resp-list">Full clamp H1 (up to 88px) · Product panel 1000px wide · 4-col stat cards · Full sidebar + main</div></div>
+        <div class="resp-card mobile"><div class="resp-label">Mobile &lt;768px</div><div class="resp-list">H1 clamps to ~52px · CTAs stack vertically · Product panel: browser chrome hidden, 2-col stat cards, 2 shift rows · Cycling label 14px</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S03 MARQUEE -->
+<section class="section" id="s03">
+  <div class="section-row">
+    <div class="section-row-header"><div class="section-row-num">03</div><span class="section-row-name">Trust Bar — Logo Marquee</span><span class="section-row-tag">Social Proof</span></div>
+    <div class="section-row-body">
+      <div class="detail-grid">
+        <div class="detail-card"><div class="detail-label">Content</div><div class="detail-value">Label: "Trusted by operations teams at" (Geist 500, 11px, uppercase, #C4B5FD, centered). Logo strip: 6-8 greyscale wordmarks, repeated twice. Pause on hover (desktop).</div></div>
+        <div class="detail-card"><div class="detail-label">Edge Masks</div><div class="detail-value">CSS mask-image gradient: transparent 0% → black 12% → black 88% → transparent 100%. Soft fade on both edges. 30s linear infinite.</div></div>
+      </div>
+      <span class="anim-tag">CSS infinite marquee: translateX(0 to -50%), 30s linear</span>
+      <span class="anim-tag">Hover pause: animation-play-state:paused</span>
+      <span class="mockup-tag">M-L01: 6-8 greyscale client logos (wordmarks, ~28px optical height)</span>
+    </div>
+  </div>
+</section>
+
+<!-- S04 PLATFORM OVERVIEW -->
+<section class="section" id="s04">
+  <div class="section-row">
+    <div class="section-row-header"><div class="section-row-num">04</div><span class="section-row-name">Platform Overview — Two Verticals</span><span class="section-row-tag">Vertical Navigation Cards</span></div>
+    <div class="section-row-body">
+      <div class="detail-grid">
+        <div class="detail-card full"><div class="detail-label">Section Headline H2</div><div class="detail-value">Instrument Serif 400, clamp(38px,4vw,60px), centered: "Every operation your business <em style="color:#6B3FA0;font-style:italic;">can't afford to miss.</em>"</div></div>
+        <div class="detail-card full"><div class="detail-label">Subtext</div><div class="detail-value">Geist 400, 17px, #6B7280, centered, max-width 520px: "Quickflows brings intelligent automation to two critical areas of your business — the people who run it, and the money that flows through it."</div></div>
+        <div class="detail-card"><div class="detail-label">Workforce Card (Left)</div><div class="detail-value">White surface, border 1px solid rgba(107,63,160,0.08), border-radius 16px, padding 32px.<br>Label: "Workforce Operations" (10px uppercase, brand)<br>H: "7 agents that handle every shift, credential, and staffing decision."<br>Sub: "From the 6am callout to the last shift of the month."<br>Agent chips: StaffAssist · SchedulerAssist · AutoSwap · AutoApproval · Visit Verification · Burnout Prevention · Credentialing<br>CTA: "Explore Workforce Agents →"</div></div>
+        <div class="detail-card"><div class="detail-label">Financial Card (Right)</div><div class="detail-value">Same card treatment.<br>Label: "Financial Operations" (10px uppercase, brand)<br>H: "4 agents that close the books before you open them."<br>Sub: "Invoice matching, collections, contract enforcement, deal screening."<br>Agent chips: AP/AR Matching · Payment Collection · Contract Compliance · REIT Deal Qualifier<br>CTA: "Explore Financial Agents →"</div></div>
+      </div>
+      <h3 class="sub">Animations</h3>
+      <span class="anim-tag">Headline: y:40 opacity:0 → settled, 0.7s primary ease, scroll trigger</span>
+      <span class="anim-tag">Cards stagger: left 0ms, right 80ms delay</span>
+      <span class="anim-tag">Card hover lift: translateY(-5px) + deeper shadow, 200ms ease-out</span>
+      <span class="anim-tag">Arrow icon: translateX(4px) on parent:hover, 200ms</span>
+      <span class="anim-tag">Agent chips: fade in with 40ms stagger after card entrance</span>
+      <div class="resp-grid" style="margin-top:14px;">
+        <div class="resp-card desktop"><div class="resp-label">Desktop</div><div class="resp-list">2-column side-by-side cards, equal height</div></div>
+        <div class="resp-card mobile"><div class="resp-label">Mobile</div><div class="resp-list">Single column, stacked. Workforce first, Financial second. Chips wrap.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S05 WORKFORCE -->
+<section class="section" id="s05">
+  <div class="section-row">
+    <div class="section-row-header"><div class="section-row-num">05</div><span class="section-row-name">Workforce Agents — Sticky Scroll Showcase</span><span class="section-row-tag">Signature Interaction · getanchor.ai Pattern</span></div>
+    <div class="section-row-body">
+      <div class="detail-grid">
+        <div class="detail-card full"><div class="detail-label">Section Headline H2</div><div class="detail-value">Instrument Serif 400: "Seven agents. One workforce that <em style="color:#6B3FA0;font-style:italic;">runs itself.</em>"</div></div>
+        <div class="detail-card full"><div class="detail-label">Layout — Sticky Scroll Panel</div><div class="detail-value">Section pinned (GSAP pin:true, end:+=300%). <strong>Left 40%:</strong> tab list of 7 agents. Each: agent name (Geist 600, 14px) + one-line descriptor (Geist 400, 13px, muted). Active: text #0A0A0A, border-left 2px solid #6B3FA0, bg rgba(107,63,160,0.04). Inactive: 40% opacity. <strong>Right 60%:</strong> Agent UI mockup. Cross-fades on switch (400ms opacity). Below image: agent name + 3-4 capability bullets + Business Impact line.</div></div>
+      </div>
+      <h3 class="sub">7 Agents — Full Copy Table</h3>
+      <table class="rules-table">
+        <tr><th>Agent</th><th>Descriptor (left tab)</th><th>3-4 Bullets</th><th>Business Impact</th></tr>
+        <tr><td>Staff Burnout Prevention</td><td>Proactively stops attrition before it starts</td><td>Detects overtime spikes · Monitors sentiment signals · Flags high-risk fatigue scenarios · Recommends workload redistribution</td><td>Lower turnover, improved morale, fewer last-minute disruptions</td></tr>
+        <tr><td>StaffAssist Agent</td><td>AI assistant every frontline worker can talk to</td><td>Answers schedule & policy queries · Requests time off · Shows open shifts by eligibility · Initiates swap requests</td><td>Reduced coordination friction, empowered staff, improved transparency</td></tr>
+        <tr><td>Scheduler Assist</td><td>Builds optimized schedules before you ask</td><td>Identifies coverage gaps proactively · Auto-generates optimized schedules · Recommends best-fit staff · Simulates impact before publishing</td><td>Faster cycles, reduced agency dependency, fewer unfilled shifts</td></tr>
+        <tr><td>Visit Verification</td><td>GPS-verified compliance, every visit</td><td>GPS & time-based EVV validation · Captures images for verification · Flags missed/shortened visits · Syncs verified data to billing</td><td>Reduced compliance risk, faster reimbursements, fraud prevention</td></tr>
+        <tr><td>Auto Approval Agent</td><td>Routine approvals run themselves</td><td>Auto-approves compliant shift interests · Auto-approves time-off requests · Checks license, overtime, compliance rules · Escalates only exceptions</td><td>Reduced admin burden, faster decision cycles, standardized governance</td></tr>
+        <tr><td>AutoSwap Agent</td><td>Optimizes every internal swap intelligently</td><td>Suggests optimized internal swaps · Minimizes overtime · Matches skills & certifications · Ensures compliance before confirmation</td><td>Increased internal utilization, reduced agency cost</td></tr>
+        <tr><td>Physician Credentialing</td><td>Never let a credential expire again</td><td>Tracks license & certification expirations · Verifies against regulatory databases · Automates renewal reminders · Maintains audit-ready documentation</td><td>Reduced compliance risk, faster onboarding, minimized legal exposure</td></tr>
+      </table>
+      <h3 class="sub">Animations — GSAP ScrollTrigger Sticky</h3>
+      <div class="code-block"><span class="c">// Pin section during scroll (7 agents × scroll depth)</span>
+ScrollTrigger.create({ trigger:<span class="s">'.workforce-section'</span>, start:<span class="s">'top top'</span>, end:<span class="s">'+=300%'</span>,
+  pin:<span class="k">true</span>, pinSpacing:<span class="k">true</span>,
+  onUpdate:(self)=>{ <span class="k">const</span> idx=Math.min(Math.floor(self.progress*<span class="v">7</span>),<span class="v">6</span>); setActive(idx) }
+})
+<span class="c">// Image crossfade on agent change</span>
+gsap.to(<span class="s">'.agent-img.current'</span>,{opacity:<span class="v">0</span>,duration:<span class="v">0.4</span>})
+gsap.from(<span class="s">'.agent-img.next'</span>,{opacity:<span class="v">0</span>,duration:<span class="v">0.4</span>})
+<span class="c">// Left border accent on active: scaleX 0→1, 300ms</span>
+<span class="c">// Inactive bullets: opacity 0.4. Active bullets: opacity 1, 300ms</span></div>
+      <span class="mockup-tag">M03: Burnout Prevention — staff heatmap, fatigue risk scores, one "High Risk" flag</span>
+      <span class="mockup-tag">M04: StaffAssist — chat interface, swap query, 2 eligibility options</span>
+      <span class="mockup-tag">M05: Scheduler Assist — weekly grid, gap flag, 3 recommended staff</span>
+      <span class="mockup-tag">M06: Visit Verification — map dot, EVV log table, one "Shortened Visit" amber flag</span>
+      <span class="mockup-tag">M07: Auto Approval — 12 auto-approved green, 2 escalated amber</span>
+      <span class="mockup-tag">M08: AutoSwap — swap suggestion "David Chen 97% match", Approve/Decline</span>
+      <span class="mockup-tag">M09: Physician Credentialing — table with Expiry Date, one "Expires in 14 days" red row</span>
+      <div class="divider"></div>
+      <div class="resp-grid">
+        <div class="resp-card desktop"><div class="resp-label">Desktop 1024px+</div><div class="resp-list">Full sticky scroll panel · 40/60 split · Image crossfade on scroll progress</div></div>
+        <div class="resp-card mobile"><div class="resp-label">Mobile &lt;1024px</div><div class="resp-list">Sticky disabled. Replaced with horizontal swipeable card carousel. Each card: agent name + icon + bullets + image. Swipe L/R. Progress dots below.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S06 FINANCIAL -->
+<section class="section" id="s06">
+  <div class="section-row">
+    <div class="section-row-header"><div class="section-row-num">06</div><span class="section-row-name">Financial Agents — Alternating Two-Column</span><span class="section-row-tag">jace.ai Pattern</span></div>
+    <div class="section-row-body">
+      <div class="detail-grid">
+        <div class="detail-card full"><div class="detail-label">Section Headline H2</div><div class="detail-value">Instrument Serif 400: "Four agents that close the books before <em style="color:#6B3FA0;font-style:italic;">you open them.</em>"</div></div>
+        <div class="detail-card full"><div class="detail-label">Layout</div><div class="detail-value">4 full-width rows, alternating text-left/image-right and image-left/text-right. Each 50/50, min-height 480px desktop. Text col: eyebrow label + agent name (Instrument Serif 400, 30px) + one-liner (Geist 500, 17px) + 4-5 bullets (Geist 400, 15px, muted, dash) + Business Impact (green delta icon + text) + ghost CTA "Learn more →". Image col: mockup in white card, Level 2 shadow.</div></div>
+      </div>
+      <h3 class="sub">4 Agents — Copy</h3>
+      <table class="rules-table">
+        <tr><th>Agent</th><th>H (Instrument Serif)</th><th>Subline</th><th>4 Bullets</th><th>Impact</th></tr>
+        <tr><td>AP/AR Matching</td><td>Every payment. Every invoice. <em>Reconciled.</em></td><td>Automate payment reconciliation across your entire receivables stack.</td><td>Matches bank transactions to invoices · Resolves short-pays & deductions · Learns from historical patterns · Flags anomalies for review</td><td>Reduced DSO, improved cash visibility, no manual reconciliation</td></tr>
+        <tr><td>Payment Collection</td><td>Overdue accounts that <em>collect themselves.</em></td><td>Intelligent collections and dispute resolution — prioritized, automated, tracked.</td><td>Prioritizes overdue accounts · Automates reminder workflows · Classifies dispute types · Tracks recovery rates</td><td>Improved cash flow, faster dispute closure, reduced collection costs</td></tr>
+        <tr><td>Contract Compliance</td><td>Every invoice checked against <em>every clause.</em></td><td>Extract contract terms, convert to enforceable rules, validate every invoice automatically.</td><td>Extracts key terms from contracts · Converts clauses into rule trees · Validates every invoice · Flags violations with impact</td><td>Reduced revenue leakage, faster dispute resolution, no manual validation</td></tr>
+        <tr><td>REIT Deal Qualifier</td><td>Deals screened before <em>you even see them.</em></td><td>AI-powered real estate deal screening — IRR, DSCR, cash flow, risk score, all before IC review.</td><td>Screens against investment criteria · Simulates IRR, DSCR, cash flow · Runs scenario analysis · Flags red flags pre-IC</td><td>Faster underwriting, higher-quality pipeline, data-driven decisions</td></tr>
+      </table>
+      <h3 class="sub">Animations — Framer Motion Alternating</h3>
+      <div class="code-block"><span class="c">// Odd rows: text from left (x:-40), image from right (x:40)</span>
+initial={{ x:<span class="v">-40</span>, opacity:<span class="v">0</span> }} whileInView={{ x:<span class="v">0</span>, opacity:<span class="v">1</span> }}
+transition={{ duration:<span class="v">0.7</span>, ease:[<span class="v">0.16,1,0.3,1</span>] }}
+<span class="c">// Image col: same but delay:0.1, x:40</span>
+<span class="c">// Even rows: flip x directions (-40/+40 reversed)</span>
+<span class="c">// Image hover: scale 1.0 → 1.02, 400ms primary ease</span></div>
+      <span class="mockup-tag">M10: AP/AR — transaction list + matched invoices, one short-pay flag</span>
+      <span class="mockup-tag">M11: Payment Collection — overdue list, recovery rate bar chart</span>
+      <span class="mockup-tag">M12: Contract Compliance — invoice line vs contract rule, $840 violation flagged</span>
+      <span class="mockup-tag">M13: REIT Deal Qualifier — deal scoring card, IRR 14.2%, one amber flag</span>
+      <div class="divider"></div>
+      <div class="resp-grid">
+        <div class="resp-card desktop"><div class="resp-label">Desktop</div><div class="resp-list">Strict alternating · 50/50 split · Text enters from its side, image from opposite · 100ms offset</div></div>
+        <div class="resp-card mobile"><div class="resp-label">Mobile</div><div class="resp-list">Single column · Image always on top · Text below · Fade-up only (no x translation) · Full-width images</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S07 HOW IT WORKS -->
+<section class="section" id="s07">
+  <div class="section-row">
+    <div class="section-row-header"><div class="section-row-num">07</div><span class="section-row-name">How It Works — 3-Step Flow</span><span class="section-row-tag">Process · jace.ai Pattern</span></div>
+    <div class="section-row-body">
+      <div class="detail-grid">
+        <div class="detail-card full"><div class="detail-label">Section Headline H2</div><div class="detail-value">Instrument Serif 400: "Set it up once. Let your agents <em style="color:#6B3FA0;font-style:italic;">handle the rest.</em>"</div></div>
+        <div class="detail-card full"><div class="detail-label">Subtext</div><div class="detail-value">Geist 400, 17px, muted: "Getting started with Quickflows takes hours, not months. Your agents are live before you finish your first cup of coffee."</div></div>
+      </div>
+      <h3 class="sub">3 Step Cards</h3>
+      <table class="rules-table">
+        <tr><th>Num</th><th>Title</th><th>Description</th></tr>
+        <tr><td>01</td><td>Connect your systems</td><td>Link your existing scheduling software, ERP, or financial tools in minutes. Quickflows reads your data — no rip-and-replace required.</td></tr>
+        <tr><td>02</td><td>Agents onboard themselves</td><td>Each agent learns your workflows, compliance rules, and business logic automatically. They flag what they need from you — once. Then they're off.</td></tr>
+        <tr><td>03</td><td>Review, approve, move on</td><td>Your only job is the exceptions. Agents surface what matters, with context, so every decision takes seconds instead of hours.</td></tr>
+      </table>
+      <p>Cards: white surface, border 1px solid rgba(107,63,160,0.08), border-radius 16px, padding 28px 24px. Number: Geist 600, 11px, uppercase, brand color. Title: Instrument Serif 400, 22px. Desc: Geist 400, 15px, muted. After cards settle, dashed connecting line draws in L→R.</p>
+      <span class="anim-tag">Cards stagger L→R: base delay 300ms + 120ms per card, y:24 opacity:0, 0.55s</span>
+      <span class="anim-tag">Connector line: scaleX 0→1 from left, 0.8s, fires after cards settle (delay 0.7s)</span>
+      <div class="resp-grid" style="margin-top:14px;">
+        <div class="resp-card desktop"><div class="resp-label">Desktop</div><div class="resp-list">3-column horizontal · Equal height cards · Dashed connector between cards</div></div>
+        <div class="resp-card mobile"><div class="resp-label">Mobile</div><div class="resp-list">Single column stacked · Vertical connector on left edge · Cards fade-up individually · No horizontal connector</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S08 STATS -->
+<section class="section" id="s08">
+  <div class="section-row">
+    <div class="section-row-header"><div class="section-row-num">08</div><span class="section-row-name">Stats — Animated Proof Points</span><span class="section-row-tag">Count-Up Animation</span></div>
+    <div class="section-row-body">
+      <div class="detail-card full" style="margin-bottom:14px;"><div class="detail-label">Section Headline H2</div><div class="detail-value">Instrument Serif 400: "The numbers that matter to the <em style="color:#6B3FA0;font-style:italic;">people running operations.</em>"</div></div>
+      <h3 class="sub">3 Stat Blocks (white cards, 3-column desktop)</h3>
+      <table class="rules-table">
+        <tr><th>Number</th><th>Suffix</th><th>Label</th><th>Subtext</th></tr>
+        <tr><td>28</td><td>s</td><td>Average fill time</td><td>From open shift detected to caregiver confirmed</td></tr>
+        <tr><td>94</td><td>%</td><td>Compliance rate</td><td>EVV visits validated without manual intervention</td></tr>
+        <tr><td>60</td><td>%</td><td>Less admin time</td><td>Hours reclaimed weekly per operations manager</td></tr>
+      </table>
+      <p>Number: Instrument Serif 400, clamp(56px,6vw,88px), letter-spacing -0.03em, #0A0A0A. Suffix: same size, #6B3FA0. Label: Geist 600, 14px. Subtext: Geist 400, 13px, muted.</p>
+      <span class="anim-tag">Count-up: GSAP textContent tween 0→final, 1.8s, power2.out, scroll trigger once</span>
+      <span class="anim-tag">Stat cards scroll entrance: y:40 opacity:0, stagger 0.08s</span>
+    </div>
+  </div>
+</section>
+
+<!-- S09 INDUSTRIES -->
+<section class="section" id="s09">
+  <div class="section-row">
+    <div class="section-row-header"><div class="section-row-num">09</div><span class="section-row-name">Industries — Tabbed Grid</span><span class="section-row-tag">Horizontal Tab Navigation</span></div>
+    <div class="section-row-body">
+      <div class="detail-card full" style="margin-bottom:14px;"><div class="detail-label">Section Headline H2</div><div class="detail-value">Instrument Serif 400: "Built for the sectors where operations <em style="color:#6B3FA0;font-style:italic;">can't stop.</em>"</div></div>
+      <div class="detail-card full" style="margin-bottom:14px;"><div class="detail-label">Tabs (3)</div><div class="detail-value">Healthcare · Finance & Real Estate · Operations & Logistics. Active tab: filled #6B3FA0 bg, white text, 200ms background transition (sliding pill indicator). Clicking tab switches card grid below (Framer AnimatePresence).</div></div>
+      <h3 class="sub">Industry Cards by Tab (4 cards each)</h3>
+      <table class="rules-table">
+        <tr><th>Tab</th><th>4 Industries (name + one line)</th></tr>
+        <tr><td>Healthcare</td><td>Hospitals & Health Systems · Home Health & Home Care Agencies · Long-Term Care & Skilled Nursing Facilities · Behavioral Health & Rehabilitation Centers</td></tr>
+        <tr><td>Finance & Real Estate</td><td>Revenue Cycle Management Firms · SaaS Companies & Services · B2B Manufacturing Enterprises · REITs</td></tr>
+        <tr><td>Operations & Logistics</td><td>Large Healthcare Staffing Agencies · Airports & Aviation Ground Ops · Manufacturing Plants · Private Security Services</td></tr>
+      </table>
+      <span class="anim-tag">Tab switch: sliding pill bg, 200ms snappy ease (Framer AnimatePresence)</span>
+      <span class="anim-tag">Card grid swap: old cards fade out, new cards stagger in (80ms)</span>
+      <span class="anim-tag">Card scroll entrance: y:40 opacity:0 → y:0 opacity:1, stagger 0.08s</span>
+      <span class="anim-tag">Card hover lift: translateY(-5px) + shadow, 200ms ease-out</span>
+    </div>
+  </div>
+</section>
+
+<!-- S10 TESTIMONIALS -->
+<section class="section" id="s10">
+  <div class="section-row">
+    <div class="section-row-header"><div class="section-row-num">10</div><span class="section-row-name">Testimonials — Drag Carousel</span><span class="section-row-tag">Social Proof</span></div>
+    <div class="section-row-body">
+      <div class="detail-card full" style="margin-bottom:14px;"><div class="detail-label">Section Headline H2</div><div class="detail-value">Instrument Serif 400: "What operators say when the phone <em style="color:#6B3FA0;font-style:italic;">stops ringing.</em>"</div></div>
+      <h3 class="sub">3 Placeholder Testimonials</h3>
+      <table class="rules-table">
+        <tr><th>Quote</th><th>Name</th><th>Role</th></tr>
+        <tr><td>"We used to spend 45 minutes every morning scrambling for shift coverage. Quickflows catches the gap at 5:47am and has it filled before I'm at my desk."</td><td>Sarah M.</td><td>Director of Operations, Regional Home Health Agency</td></tr>
+        <tr><td>"The contract compliance agent found $84,000 in billing discrepancies in the first month. That's not a feature — that's a full-time hire."</td><td>James R.</td><td>CFO, B2B Logistics Company</td></tr>
+        <tr><td>"Credentialing used to be a full-time job for someone on my team. Now they get a weekly digest and approve renewals in five minutes."</td><td>Dr. Priya K.</td><td>Medical Director, Health System Group</td></tr>
+      </table>
+      <p>Cards: white, border rgba(107,63,160,0.08), border-radius 16px, padding 32px. Quote: Instrument Serif 400, 18px, #0A0A0A. Attribution: 80px avatar circle + Geist 600 14px name + Geist 400 13px muted role.</p>
+      <span class="anim-tag">Quote entrance: scale 0.96→1 + opacity 0→1, 500ms primary ease</span>
+      <span class="anim-tag">Attribution: y:12 opacity:0 → settled, 400ms, 150ms delay after quote</span>
+      <span class="anim-tag">Carousel drag: Framer Motion drag='x', spring stiffness:300 damping:35</span>
+      <span class="anim-tag">Prev/next arrows: translateX(±4px) on hover, 150ms</span>
+      <div class="resp-grid" style="margin-top:14px;">
+        <div class="resp-card desktop"><div class="resp-label">Desktop</div><div class="resp-list">2.5 cards visible · Drag to scroll · Prev/next arrows · Edge fade masks</div></div>
+        <div class="resp-card mobile"><div class="resp-label">Mobile</div><div class="resp-list">1 full-width card · Swipe L/R · Progress dots below · No arrows</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S11 CTA -->
+<section class="section" id="s11">
+  <div class="section-row">
+    <div class="section-row-header"><div class="section-row-num">11</div><span class="section-row-name">Pre-Footer CTA Banner</span><span class="section-row-tag">Closing Conversion</span></div>
+    <div class="section-row-body">
+      <div class="detail-grid">
+        <div class="detail-card full"><div class="detail-label">Content</div><div class="detail-value">White surface card, border-radius 24px, border 1px solid rgba(107,63,160,0.10), Level 2 shadow, inside the page grid. Centered.<br><br>Eyebrow: "Get started" pill (brand color, small)<br>H: Instrument Serif 400, clamp(38px,4vw,60px): "From the 6am callout to the month-end close — <em style="color:#6B3FA0;font-style:italic;">handled.</em>"<br>Sub: Geist 400, 17px, muted: "Book a 20-minute demo and see three Quickflows agents working live in your operational context."<br>CTAs: Primary "Book a demo" (#6B3FA0, 15px 32px padding) + Ghost "Talk to sales →"<br>Trust pills below: "✓ No credit card required" · "✓ Live in 24 hours" · "✓ 678-267-0106"</div></div>
+      </div>
+      <span class="anim-tag">Unified block entrance: children stagger y:32 opacity:0, 0.8s, 0.08s stagger, scroll trigger top 75%</span>
+      <span class="anim-tag">Primary button: translateY(-1px) + deeper shadow on hover, 150ms</span>
+      <span class="anim-tag">Arrow ghost button: icon translateX(4px) on hover, 200ms</span>
+    </div>
+  </div>
+</section>
+
+<!-- S12 FOOTER -->
+<section class="section" id="s12">
+  <div class="section-row">
+    <div class="section-row-header"><div class="section-row-num">12</div><span class="section-row-name">Footer</span><span class="section-row-tag">Global</span></div>
+    <div class="section-row-body">
+      <div class="detail-grid">
+        <div class="detail-card full"><div class="detail-label">4-Column Grid</div><div class="detail-value">Border-top 1px solid rgba(107,63,160,0.08). Bg: rgba(255,255,255,0.6) — grid shows through. Padding 64px 40px 40px.<br><br><strong>Col 1 — Brand:</strong> Logo + "AI-powered operations automation" tagline + 678-267-0106 + info@quickflows.ai + ©2026 Quickflows AI Solutions<br><strong>Col 2 — Platform:</strong> How It Works · Products · Workforce Agents · Financial Agents · Pricing<br><strong>Col 3 — Industries:</strong> Healthcare · Finance & Real Estate · Logistics & Manufacturing · Staffing Agencies<br><strong>Col 4 — Company:</strong> About · Blog · Contact · Book a Demo · Privacy Policy · Terms of Service<br><strong>Bottom bar:</strong> thin border-top + "Built with Quickflows AI" left + social links (LinkedIn, Twitter/X) right</div></div>
+      </div>
+      <div class="resp-grid" style="margin-top:14px;">
+        <div class="resp-card desktop"><div class="resp-label">Desktop</div><div class="resp-list">4-column grid · All visible · Bottom bar one row</div></div>
+        <div class="resp-card mobile"><div class="resp-label">Mobile</div><div class="resp-list">Brand col full-width top · 2×2 grid below · Accordion-style collapsed link groups · Tap to expand</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OTHER PAGES HEADER -->
+<div class="section-header" style="margin-bottom:32px;margin-top:24px;">
+  <div class="section-num">—</div>
+  <h2 class="section-title">Other Page Templates</h2>
+</div>
+
+<!-- WORKFORCE PAGE -->
+<section class="section" id="p-workforce">
+  <div class="section-row">
+    <div class="section-row-header"><div class="section-row-num">P1</div><span class="section-row-name">Workforce Operations Vertical Page</span><span class="section-row-tag">/workforce</span></div>
+    <div class="section-row-body">
+      <div class="detail-grid">
+        <div class="detail-card"><div class="detail-label">Hero Headline H1</div><div class="detail-value">"Seven agents that handle every shift, credential, and staffing decision. <em style="color:#6B3FA0;font-style:italic;">Automatically.</em>"</div></div>
+        <div class="detail-card"><div class="detail-label">Section Sequence</div><div class="detail-value">Nav → Hero (no product panel) → Sticky Scroll Showcase (7 agents, expanded detail) → Industries (healthcare only, 5 sectors) → Testimonials (2 workforce-specific) → CTA → Footer</div></div>
+      </div>
+      <p>Same brand guidelines, same motion system. Sticky scroll is the centrepiece — each of the 7 agents gets a full-width treatment with expanded bullets (5-6 per agent) and a larger mockup panel.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCIAL PAGE -->
+<section class="section" id="p-financial">
+  <div class="section-row">
+    <div class="section-row-header"><div class="section-row-num">P2</div><span class="section-row-name">Financial Operations Vertical Page</span><span class="section-row-tag">/financial</span></div>
+    <div class="section-row-body">
+      <div class="detail-grid">
+        <div class="detail-card"><div class="detail-label">Hero Headline H1</div><div class="detail-value">"Four agents that close the books before <em style="color:#6B3FA0;font-style:italic;">you open them.</em>"</div></div>
+        <div class="detail-card"><div class="detail-label">Section Sequence</div><div class="detail-value">Nav → Hero (no product panel) → Alternating Showcase (4 agents, expanded) → Stats (DSO, collection rate, contract savings %) → Industries (SaaS, logistics, REITs, RCM) → Testimonials → CTA → Footer</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENT DETAIL -->
+<section class="section" id="p-agent">
+  <div class="section-row">
+    <div class="section-row-header"><div class="section-row-num">P3</div><span class="section-row-name">Agent Detail Page Template (×11)</span><span class="section-row-tag">/agents/[slug]</span></div>
+    <div class="section-row-body">
+      <div class="detail-card full" style="margin-bottom:12px;"><div class="detail-label">Section Sequence (all 11 agent pages use this template)</div><div class="detail-value">
+        <strong>1. Eyebrow:</strong> Vertical label (e.g., "Workforce Operations") + agent name pill<br>
+        <strong>2. H1:</strong> Agent-specific Instrument Serif headline. e.g., "The agent that fills your 6am callout <em>before you wake up.</em>"<br>
+        <strong>3. Subtext:</strong> Agent one-liner expanded to 2 sentences<br>
+        <strong>4. Hero Visual:</strong> Full-size agent UI mockup in browser frame. Float loop after entrance.<br>
+        <strong>5. Capabilities:</strong> 4-5 white cards in 2-col grid (Lucide icon + title + description)<br>
+        <strong>6. How It Works:</strong> 3 steps specific to this agent's process<br>
+        <strong>7. Business Impact Stats:</strong> 3 agent-specific count-up stat blocks<br>
+        <strong>8. Related Agents:</strong> "Works best alongside" — 2 agent cards linking to their pages<br>
+        <strong>9. Industry Fit:</strong> Which industries (tag chips)<br>
+        <strong>10. CTA:</strong> "Book a demo to see [Agent Name] live" + "See all [Vertical] agents →"<br>
+        <strong>11. Footer</strong>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MOCKUP LIST -->
+<section class="section" id="mockup-list">
+  <div class="section-header">
+    <div class="section-num">—</div>
+    <h2 class="section-title">All Product Mockups Required</h2>
+    <p class="section-desc">Complete asset list. All mockups use the Quickflows UI aesthetic: white bg, Geist font, brand purple sidebar accent, status pills from brand system.</p>
+  </div>
+  <div class="callout"><strong>Mockup style rules:</strong> All use white backgrounds, Geist font, #6B3FA0 for active sidebar items and brand accents, muted #F9F8FF secondary surfaces, Geist muted text for metadata. Status pills: Open (amber), Filling (blue), Resolved (green). Agent dots: 22px circles. Browser chrome: 3 pastel dots + URL bar. No real data — plausible placeholder content only.</div>
+  <h3 class="sub">Homepage & Hero</h3>
+  <table class="rules-table">
+    <tr><th>#</th><th>Mockup</th><th>Section</th><th>Key Elements</th></tr>
+    <tr><td>M01</td><td>Operations Dashboard (Hero)</td><td>S02</td><td>Sidebar + Shift Operations header + 4 stat cards (0 open, 34 closed, 3 agents, 28s) + 4 shift rows + pills + colored agent dots + alerts badge</td></tr>
+    <tr><td>M-L01</td><td>Client logo strip</td><td>S03</td><td>6-8 greyscale wordmarks, same optical height ~28px</td></tr>
+  </table>
+  <h3 class="sub">Workforce Agents (Sticky Scroll)</h3>
+  <table class="rules-table">
+    <tr><th>#</th><th>Agent</th><th>Key UI to Show</th></tr>
+    <tr><td>M03</td><td>Staff Burnout Prevention</td><td>Staff heatmap (daily hours, color-coded low→critical) + one "High Risk" card with recommended action + risk score bar</td></tr>
+    <tr><td>M04</td><td>StaffAssist Agent</td><td>Chat UI — staff types "Can I swap Thursday PM?" — agent replies with 2 swap options + Approve button</td></tr>
+    <tr><td>M05</td><td>Scheduler Assist</td><td>Weekly schedule grid + red "Gap detected" flag Tuesday 7am + sidebar with 3 staff recommendations + availability %</td></tr>
+    <tr><td>M06</td><td>Visit Verification</td><td>EVV log table (caregiver, patient, check-in, GPS ✓, duration, billing) + one amber "Shortened Visit" flag</td></tr>
+    <tr><td>M07</td><td>Auto Approval Agent</td><td>Queue: 12 auto-approved (green ✓) + 2 escalated (amber !) + rule shown for each decision</td></tr>
+    <tr><td>M08</td><td>AutoSwap Agent</td><td>Swap suggestion panel — "Marcus needs coverage" → "David Chen: 97% match, no OT, same cert" → Approve/Decline</td></tr>
+    <tr><td>M09</td><td>Physician Credentialing</td><td>Credential table: Name, License, State, Expiry, Status — one row "Expires in 14 days" red, auto-reminder badge</td></tr>
+  </table>
+  <h3 class="sub">Financial Agents (Alternating Layout)</h3>
+  <table class="rules-table">
+    <tr><th>#</th><th>Agent</th><th>Key UI to Show</th></tr>
+    <tr><td>M10</td><td>AP/AR Matching Agent</td><td>Two-panel: bank transactions left, matched invoices right. 8 green "Matched", 1 amber "Short-pay $240 detected"</td></tr>
+    <tr><td>M11</td><td>Payment Collection</td><td>Overdue list: customer, days overdue, amount, last contact, action (reminder sent / in dispute) + recovery rate trend chart</td></tr>
+    <tr><td>M12</td><td>Contract Compliance Agent</td><td>Invoice line vs contract rule: "Rate: $42/hr contracted → $44/hr charged → VIOLATION" + total impact $840</td></tr>
+    <tr><td>M13</td><td>REIT Deal Qualifier</td><td>Deal card: property name + IRR 14.2% + DSCR 1.41 + Risk 72/100 + 3 green checks + 1 amber "Vacancy above threshold" + Pass to IC button</td></tr>
+  </table>
+  <h3 class="sub">Additional Assets</h3>
+  <table class="rules-table">
+    <tr><th>#</th><th>Asset</th><th>Notes</th></tr>
+    <tr><td>A01</td><td>Logo Dark SVG — provided</td><td>Nav, footer, on-grid usage</td></tr>
+    <tr><td>A02</td><td>Logo Original SVG — provided</td><td>White surface cards only</td></tr>
+    <tr><td>A03</td><td>Logo White SVG — provided</td><td>Dark backgrounds</td></tr>
+    <tr><td>A04</td><td>Favicon 32x32</td><td>Logo mark SVG adapted</td></tr>
+    <tr><td>A05</td><td>OG Image 1200x630</td><td>Brand card for social sharing</td></tr>
+  </table>
+</section>
+
+<!-- RESPONSIVE -->
+<section class="section" id="responsive">
+  <div class="section-header">
+    <div class="section-num">—</div>
+    <h2 class="section-title">Responsive Breakpoints</h2>
+  </div>
+  <table class="rules-table">
+    <tr><th>BP</th><th>Width</th><th>Key Changes</th></tr>
+    <tr><td>xs</td><td>&lt;480px</td><td>H1 clamp min (~52px) · Single-column all · CTAs stack · No hover anims (touch) · Product panel: 2-col stats, 2 rows · Nav: hamburger only</td></tr>
+    <tr><td>sm</td><td>480–767px</td><td>Slightly larger type · Trust pills wrap · Footer 2-col</td></tr>
+    <tr><td>md</td><td>768–1023px</td><td>Hamburger nav · Sticky scroll disabled → swipe carousel · Alternating layout stacked · Some 2-col cards</td></tr>
+    <tr><td>lg</td><td>1024–1279px</td><td>Full desktop nav · Sticky scroll enabled · Alternating layout active · H1 mid-clamp</td></tr>
+    <tr><td>xl</td><td>1280px+</td><td>Full experience · H1 max (88px) · 1000px panel · 4-col stats · Full footer</td></tr>
+  </table>
+  <div class="callout"><strong>Critical mobile rule:</strong> All x-axis translation animations (alternating columns, horizontal slides) must be disabled below 768px — replace with simple y:24 fade-up only. Lenis smoothTouch:false on mobile. Card hover lift does not fire on touch devices.</div>
+  <h3 class="sub">Typography Mobile Overrides</h3>
+  <table class="rules-table">
+    <tr><th>Role</th><th>Desktop</th><th>Mobile &lt;768px</th></tr>
+    <tr><td>H1 Hero</td><td>clamp(52px,6.5vw,88px)</td><td>clamp(40px,10vw,52px)</td></tr>
+    <tr><td>H2 Section</td><td>clamp(38px,4vw,60px)</td><td>clamp(28px,7vw,38px)</td></tr>
+    <tr><td>Body</td><td>17px</td><td>15px</td></tr>
+    <tr><td>Labels/meta</td><td>12px</td><td>11px</td></tr>
+  </table>
+  <div class="divider"></div>
+  <div style="padding:24px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:14px;display:flex;align-items:flex-start;gap:16px;">
+    <div style="width:36px;height:36px;background:rgba(107,63,160,0.07);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="#6B3FA0" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div><div style="font-size:13px;font-weight:600;color:#0A0A0A;margin-bottom:4px;">Build Package — 3 Files to Hand Claude Code</div><div style="font-size:13px;color:#6B6B6B;line-height:1.7;"><code>quickflows-brand-guidelines.html</code> — Color system, typography, logos, shadows, blur, component specs, hard rules.<br><code>animation-interaction-playbook.pdf</code> — Motion philosophy, speed tiers, easing vocabulary, Lenis/GSAP/Framer patterns, all section implementations.<br><code>quickflows-website-plan.html</code> — This file. Section-by-section content, copy, mockup specs, responsive specs, site map.</div></div>
+  </div>
+  <div style="height:80px;"></div>
+</section>
+
+</main>
+</div>
+
+<script>
+const sections=document.querySelectorAll('.section[id],section[id]');
+const navLinks=document.querySelectorAll('.nav-link');
+function updateActive(){const s=window.scrollY+100;sections.forEach(sec=>{const id=sec.getAttribute('id');const top=sec.offsetTop;const h=sec.offsetHeight;if(s>=top&&s<top+h){navLinks.forEach(l=>{l.classList.remove('active');if(l.getAttribute('href')==='#'+id)l.classList.add('active');});}});}
+window.addEventListener('scroll',updateActive,{passive:true});updateActive();
+</script>
+</body>
+</html>

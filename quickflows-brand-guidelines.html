@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quickflows.ai — Brand & Design Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ══════════════════════════════════════════
+   CSS VARIABLES — THE SINGLE SOURCE OF TRUTH
+══════════════════════════════════════════ */
+:root {
+  --color-bg:          #F9F8FF;
+  --color-ink:         #0A0A0A;
+  --color-ink-muted:   #6B6B6B;
+  --color-ink-faint:   #A0A0A0;
+  --color-brand:       #6B3FA0;
+  --color-brand-deep:  #2D1458;
+  --color-surface:     #FFFFFF;
+  --color-border:      rgba(107,63,160,0.08);
+  --color-border-mid:  rgba(107,63,160,0.12);
+  --color-grid:        rgba(107,63,160,0.04);
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-ui:      'Geist', system-ui, -apple-system, sans-serif;
+
+  --max-width: 1120px;
+  --sidebar-w: 240px;
+}
+
+/* ══════════════════════════════════════════
+   RESET
+══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-ui);
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+/* ══════════════════════════════════════════
+   LAYOUT — SIDEBAR + MAIN
+══════════════════════════════════════════ */
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  min-height: 100vh;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+/* ══════════════════════════════════════════
+   SIDEBAR NAV
+══════════════════════════════════════════ */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 32px 0 32px 24px;
+  border-right: 1px solid var(--color-border);
+  background: rgba(249,248,255,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+.sidebar-logo-mark {
+  width: 26px; height: 26px;
+  background: var(--color-ink);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.sidebar-logo-name {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.sidebar-badge {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-brand);
+  background: rgba(107,63,160,0.07);
+  border: 1px solid rgba(107,63,160,0.15);
+  padding: 3px 8px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-bottom: 28px;
+}
+
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+  padding: 0 8px;
+  margin: 24px 0 6px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+  transition: background .12s, color .12s;
+  cursor: pointer;
+}
+.nav-link:hover { background: rgba(107,63,160,0.06); color: var(--color-ink); }
+.nav-link.active {
+  background: rgba(107,63,160,0.08);
+  color: var(--color-brand);
+  font-weight: 500;
+  border-left: 2px solid var(--color-brand);
+  padding-left: 6px;
+}
+.nav-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════
+   MAIN CONTENT
+══════════════════════════════════════════ */
+.main {
+  padding: 56px 64px;
+  max-width: 900px;
+}
+
+/* ══════════════════════════════════════════
+   DOCUMENT HEADER
+══════════════════════════════════════════ */
+.doc-header {
+  margin-bottom: 72px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--color-border);
+}
+.doc-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+  margin-bottom: 16px;
+}
+.doc-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  color: var(--color-ink);
+  margin-bottom: 20px;
+}
+.doc-title em {
+  font-style: italic;
+  color: var(--color-brand);
+}
+.doc-description {
+  font-size: 16px;
+  color: var(--color-ink-muted);
+  max-width: 540px;
+  line-height: 1.7;
+}
+
+/* ══════════════════════════════════════════
+   SECTION STYLES
+══════════════════════════════════════════ */
+.section {
+  margin-bottom: 80px;
+  scroll-margin-top: 32px;
+}
+
+.section-header {
+  margin-bottom: 36px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-number {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  line-height: 1.1;
+}
+
+.section-subtitle {
+  font-size: 14px;
+  color: var(--color-ink-muted);
+  margin-top: 10px;
+  max-width: 520px;
+}
+
+h3.subsection {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
+  margin: 32px 0 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+p {
+  font-size: 15px;
+  color: var(--color-ink-muted);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+/* ══════════════════════════════════════════
+   COLOR SWATCHES
+══════════════════════════════════════════ */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.color-swatch {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.swatch-color {
+  height: 72px;
+  position: relative;
+}
+.swatch-info {
+  padding: 12px 14px;
+}
+.swatch-token {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
+  margin-bottom: 2px;
+  font-family: 'Courier New', monospace;
+}
+.swatch-hex {
+  font-size: 11px;
+  color: var(--color-ink-faint);
+  font-family: 'Courier New', monospace;
+}
+.swatch-use {
+  font-size: 11px;
+  color: var(--color-ink-muted);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+/* ══════════════════════════════════════════
+   CODE BLOCKS
+══════════════════════════════════════════ */
+.code-block {
+  background: var(--color-ink);
+  color: #E5E7EB;
+  border-radius: 12px;
+  padding: 20px 24px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 16px 0;
+  overflow-x: auto;
+  tab-size: 2;
+}
+.code-block .comment { color: #6B7280; }
+.code-block .property { color: #93C5FD; }
+.code-block .value { color: #FCA5A5; }
+.code-block .keyword { color: #C4B5FD; }
+.code-block .string { color: #6EE7B7; }
+.code-block .token { color: #FCD34D; }
+
+/* ══════════════════════════════════════════
+   TYPE SPECIMENS
+══════════════════════════════════════════ */
+.type-specimen {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 28px 32px;
+  margin: 12px 0;
+}
+.type-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+  margin-bottom: 12px;
+}
+.type-meta {
+  font-size: 11px;
+  color: var(--color-ink-faint);
+  margin-top: 10px;
+  font-family: 'Courier New', monospace;
+}
+
+/* ══════════════════════════════════════════
+   LOGO DISPLAY SECTION
+══════════════════════════════════════════ */
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+}
+.logo-card {
+  border-radius: 16px;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 200px;
+}
+.logo-card.bg-light {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+.logo-card.bg-grid {
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  border: 1px solid var(--color-border);
+}
+.logo-card.bg-dark {
+  background: var(--color-ink);
+  border: none;
+}
+.logo-card img {
+  width: 120px;
+  height: auto;
+}
+.logo-card-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+.logo-card.bg-dark .logo-card-label { color: rgba(255,255,255,0.3); }
+
+.logo-usage-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+.logo-usage-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 20px;
+}
+.logo-usage-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: 6px;
+}
+.logo-usage-desc {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+  line-height: 1.5;
+}
+.logo-dont {
+  border-color: rgba(220, 38, 38, 0.2);
+  background: rgba(254, 242, 242, 0.5);
+}
+.logo-dont .logo-usage-title { color: #B91C1C; }
+
+/* ══════════════════════════════════════════
+   SHADOW SYSTEM
+══════════════════════════════════════════ */
+.shadow-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+.shadow-card {
+  border-radius: 14px;
+  padding: 24px;
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.shadow-card.s0 {
+  border: 1px solid rgba(107,63,160,0.08);
+}
+.shadow-card.s1 {
+  border: 1px solid rgba(107,63,160,0.10);
+  box-shadow: 0 2px 8px rgba(107,63,160,0.04);
+}
+.shadow-card.s2 {
+  border: 1px solid rgba(107,63,160,0.10);
+  box-shadow: 0 8px 40px rgba(107,63,160,0.08);
+}
+.shadow-card.s3 {
+  border: 1px solid #E9E3FA;
+  box-shadow: 0 24px 80px rgba(107,63,160,0.12);
+}
+.shadow-level {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+.shadow-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.shadow-use {
+  font-size: 11px;
+  color: var(--color-ink-muted);
+  line-height: 1.5;
+}
+.shadow-code {
+  font-size: 10px;
+  font-family: 'Courier New', monospace;
+  color: var(--color-ink-faint);
+  background: var(--color-bg);
+  padding: 6px 8px;
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+/* ══════════════════════════════════════════
+   GRID DEMO
+══════════════════════════════════════════ */
+.grid-demo {
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+.grid-demo-bg {
+  height: 200px;
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(rgba(107,63,160,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(107,63,160,0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+}
+.grid-surface {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+  font-weight: 500;
+}
+
+/* ══════════════════════════════════════════
+   BLUR DEMO
+══════════════════════════════════════════ */
+.blur-demos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+.blur-card {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+.blur-background {
+  height: 140px;
+  background: linear-gradient(135deg,
+    rgba(107,63,160,0.10) 0%,
+    rgba(107,63,160,0.04) 50%,
+    rgba(107,63,160,0.08) 100%
+  );
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.blur-layer {
+  padding: 14px 16px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(249,248,255,0.88);
+  border-top: 1px solid rgba(107,63,160,0.08);
+}
+.blur-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: 2px;
+}
+.blur-desc {
+  font-size: 11px;
+  color: var(--color-ink-muted);
+}
+.blur-info {
+  padding: 14px 16px;
+  background: var(--color-surface);
+}
+.blur-info-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: 4px;
+}
+.blur-info-code {
+  font-size: 11px;
+  font-family: 'Courier New', monospace;
+  color: var(--color-ink-faint);
+  line-height: 1.5;
+}
+
+/* Edge blur demo */
+.edge-blur-demo {
+  height: 80px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.edge-blur-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 48px;
+  white-space: nowrap;
+}
+.edge-blur-item {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+.edge-blur-left {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 80px;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-surface) 0%, transparent 100%);
+  z-index: 1;
+}
+.edge-blur-right {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 80px;
+  height: 100%;
+  background: linear-gradient(-90deg, var(--color-surface) 0%, transparent 100%);
+  z-index: 1;
+}
+
+/* ══════════════════════════════════════════
+   COMPONENT EXAMPLES
+══════════════════════════════════════════ */
+.component-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.btn-showcase {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.btn-primary-demo {
+  background: var(--color-brand);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 11px 22px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+}
+.btn-secondary-demo {
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 11px 22px;
+  border-radius: 10px;
+  border: 1px solid rgba(107,63,160,0.15);
+  cursor: pointer;
+}
+.btn-ghost-demo {
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 400;
+  padding: 11px 22px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+/* ══════════════════════════════════════════
+   PILLS
+══════════════════════════════════════════ */
+.pill-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.pill-open    { background: #FFF3CD; color: #856404; }
+.pill-filling { background: #E8F4FD; color: #0C63A4; }
+.pill-done    { background: #D1FAE5; color: #065F46; }
+.pill-brand   {
+  background: rgba(107,63,160,0.07);
+  color: var(--color-brand);
+  border: 1px solid rgba(107,63,160,0.15);
+}
+
+/* Eyebrow pill */
+.eyebrow-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-brand);
+  background: rgba(107,63,160,0.07);
+  border: 1px solid rgba(107,63,160,0.15);
+  padding: 5px 13px;
+  border-radius: 999px;
+}
+.eyebrow-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--color-brand);
+  animation: pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+/* ══════════════════════════════════════════
+   NAV DEMO
+══════════════════════════════════════════ */
+.nav-demo {
+  background: rgba(249,248,255,0.88);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 0;
+}
+.nav-demo-logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.nav-demo-mark {
+  width: 26px; height: 26px;
+  background: var(--color-ink);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-demo-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+.nav-demo-links {
+  display: flex;
+  gap: 24px;
+}
+.nav-demo-link {
+  font-size: 13px;
+  color: #6B7280;
+}
+.nav-demo-cta {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--color-brand);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+/* ══════════════════════════════════════════
+   CARD DEMO
+══════════════════════════════════════════ */
+.card-demo {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+/* ══════════════════════════════════════════
+   RULES TABLE
+══════════════════════════════════════════ */
+.rules-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 13px;
+}
+.rules-table th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+.rules-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.rules-table tr:last-child td { border-bottom: none; }
+.rules-table td:first-child { color: #B91C1C; font-weight: 500; }
+.rules-table td:last-child { color: var(--color-ink-muted); }
+
+/* ══════════════════════════════════════════
+   SECTION ORDER
+══════════════════════════════════════════ */
+.section-order-list {
+  list-style: none;
+  margin: 16px 0;
+}
+.section-order-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.section-order-item:last-child { border-bottom: none; }
+.order-num {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-brand);
+  background: rgba(107,63,160,0.07);
+  border: 1px solid rgba(107,63,160,0.12);
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: 'Courier New', monospace;
+}
+.order-info { flex: 1; }
+.order-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: 2px;
+}
+.order-desc {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+
+/* ══════════════════════════════════════════
+   AESTHETIC PRINCIPLES
+══════════════════════════════════════════ */
+.principles-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+.principle-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 22px 24px;
+}
+.principle-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(107,63,160,0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.principle-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: 6px;
+}
+.principle-desc {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════
+   DIVIDER
+══════════════════════════════════════════ */
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 32px 0;
+}
+
+/* ══════════════════════════════════════════
+   INLINE CODE
+══════════════════════════════════════════ */
+code {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  background: rgba(107,63,160,0.06);
+  color: var(--color-brand);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ══════════════════════════════════════════
+   CALLOUT
+══════════════════════════════════════════ */
+.callout {
+  background: rgba(107,63,160,0.04);
+  border: 1px solid rgba(107,63,160,0.12);
+  border-left: 3px solid var(--color-brand);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 13px;
+  color: var(--color-ink-muted);
+  line-height: 1.6;
+}
+.callout strong { color: var(--color-brand); font-weight: 600; }
+
+.callout-danger {
+  background: rgba(220, 38, 38, 0.04);
+  border-color: rgba(220, 38, 38, 0.2);
+  border-left-color: #DC2626;
+}
+.callout-danger strong { color: #DC2626; }
+
+/* ══════════════════════════════════════════
+   ANIMATION
+══════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-in {
+  animation: fadeUp 0.7s cubic-bezier(.22,.61,.36,1) both;
+}
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.35s; }
+
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-mark">
+        <svg width="12" height="12" viewBox="0 0 20 20" fill="none">
+          <path d="M10 3C10 3 16 7.5 16 12C16 15.3 13.3 18 10 18" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="10" cy="10" r="2.5" fill="white"/>
+        </svg>
+      </div>
+      <span class="sidebar-logo-name">Quickflows.ai</span>
+    </div>
+    <div class="sidebar-badge">Brand Guidelines</div>
+
+    <div class="nav-section-label">Foundation</div>
+    <a class="nav-link" href="#brand-overview"><span class="nav-dot"></span>Brand Overview</a>
+    <a class="nav-link" href="#color-system"><span class="nav-dot"></span>Color System</a>
+    <a class="nav-link" href="#typography"><span class="nav-dot"></span>Typography</a>
+    <a class="nav-link" href="#logo-system"><span class="nav-dot"></span>Logo System</a>
+    <a class="nav-link" href="#layout-spacing"><span class="nav-dot"></span>Layout & Spacing</a>
+
+    <div class="nav-section-label">Visual System</div>
+    <a class="nav-link" href="#background-grid"><span class="nav-dot"></span>Background Grid</a>
+    <a class="nav-link" href="#shadow-system"><span class="nav-dot"></span>Shadow System</a>
+    <a class="nav-link" href="#progressive-blur"><span class="nav-dot"></span>Progressive Blur</a>
+    <a class="nav-link" href="#aesthetic-principles"><span class="nav-dot"></span>Aesthetic Principles</a>
+
+    <div class="nav-section-label">Components</div>
+    <a class="nav-link" href="#components"><span class="nav-dot"></span>Component System</a>
+    <a class="nav-link" href="#navigation"><span class="nav-dot"></span>Navigation</a>
+    <a class="nav-link" href="#buttons"><span class="nav-dot"></span>Buttons</a>
+    <a class="nav-link" href="#cards-panels"><span class="nav-dot"></span>Cards & Panels</a>
+    <a class="nav-link" href="#pills-badges"><span class="nav-dot"></span>Pills & Badges</a>
+    <a class="nav-link" href="#product-ui"><span class="nav-dot"></span>Product UI Mockups</a>
+    <a class="nav-link" href="#animation"><span class="nav-dot"></span>Animation</a>
+
+    <div class="nav-section-label">Rules</div>
+    <a class="nav-link" href="#hard-rules"><span class="nav-dot"></span>Hard Rules</a>
+    <a class="nav-link" href="#section-order"><span class="nav-dot"></span>Section Order</a>
+  </aside>
+
+  <!-- ─── MAIN ─── -->
+  <main class="main">
+
+    <!-- DOC HEADER -->
+    <div class="doc-header animate-in">
+      <div class="doc-eyebrow">Quickflows.ai · Design System</div>
+      <h1 class="doc-title">
+        Brand &amp; Design<br>
+        <em>Guidelines</em>
+      </h1>
+      <p class="doc-description">
+        The single source of truth for every UI decision when building the Quickflows.ai website and product. Every rule here exists to protect editorial restraint, premium calm, and trustworthy precision — the three pillars of this brand.
+      </p>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         1. BRAND OVERVIEW
+    ════════════════════════════════════════ -->
+    <section class="section" id="brand-overview">
+      <div class="section-header">
+        <div class="section-number">01</div>
+        <h2 class="section-title">Brand Overview</h2>
+        <p class="section-subtitle">The who, what, and why behind every design decision.</p>
+      </div>
+
+      <div class="principles-grid">
+        <div class="principle-card">
+          <div class="principle-title">Product</div>
+          <p class="principle-desc">Quickflows.ai — AI-powered workforce scheduling and operations automation. Built for Ops Directors and HR Directors at home care and healthcare companies with 50–500 staff.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-title">Brand Tone</div>
+          <p class="principle-desc">Premium, calm, trustworthy. Not startup-hype. Not flashy. Think: a tool for serious operators who need things to actually work. Every word and pixel earns its place.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-title">Aesthetic Direction</div>
+          <p class="principle-desc">Editorial restraint. Light backgrounds. Minimal color. Precision typography. References: Dub.co, Ordisho, Hypermode — not generic purple-gradient SaaS.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-title">ICP</div>
+          <p class="principle-desc">Ops Directors and HR Directors. They have no patience for noise. Everything must signal competence, reliability, and that this product actually ships.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         2. COLOR SYSTEM
+    ════════════════════════════════════════ -->
+    <section class="section" id="color-system">
+      <div class="section-header">
+        <div class="section-number">02</div>
+        <h2 class="section-title">Color System</h2>
+        <p class="section-subtitle">A restrained palette where every token has a single, non-negotiable purpose.</p>
+      </div>
+
+      <div class="color-grid">
+        <div class="color-swatch">
+          <div class="swatch-color" style="background:#F9F8FF; border-bottom: 1px solid rgba(107,63,160,0.08);"></div>
+          <div class="swatch-info">
+            <div class="swatch-token">--color-bg</div>
+            <div class="swatch-hex">#F9F8FF</div>
+            <div class="swatch-use">Page background — barely-there lavender tint, never white</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-color" style="background:#0A0A0A;"></div>
+          <div class="swatch-info">
+            <div class="swatch-token">--color-ink</div>
+            <div class="swatch-hex">#0A0A0A</div>
+            <div class="swatch-use">Primary text — headlines, body copy, nav links</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-color" style="background:#6B6B6B;"></div>
+          <div class="swatch-info">
+            <div class="swatch-token">--color-ink-muted</div>
+            <div class="swatch-hex">#6B6B6B</div>
+            <div class="swatch-use">Secondary text — subheads, captions, meta labels</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-color" style="background:#A0A0A0;"></div>
+          <div class="swatch-info">
+            <div class="swatch-token">--color-ink-faint</div>
+            <div class="swatch-hex">#A0A0A0</div>
+            <div class="swatch-use">Tertiary — placeholders, disabled states</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-color" style="background:#6B3FA0;"></div>
+          <div class="swatch-info">
+            <div class="swatch-token">--color-brand</div>
+            <div class="swatch-hex">#6B3FA0</div>
+            <div class="swatch-use">SPARINGLY — CTA button bg + one italic accent word per headline</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-color" style="background:#2D1458;"></div>
+          <div class="swatch-info">
+            <div class="swatch-token">--color-brand-deep</div>
+            <div class="swatch-hex">#2D1458</div>
+            <div class="swatch-use">Almost never — deep purple for extreme emphasis only</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-color" style="background:#FFFFFF; border-bottom: 1px solid rgba(107,63,160,0.08);"></div>
+          <div class="swatch-info">
+            <div class="swatch-token">--color-surface</div>
+            <div class="swatch-hex">#FFFFFF</div>
+            <div class="swatch-use">Card backgrounds, product UI panels, modals</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-color" style="background:rgba(107,63,160,0.08); border-bottom: 1px solid rgba(107,63,160,0.12);"></div>
+          <div class="swatch-info">
+            <div class="swatch-token">--color-border</div>
+            <div class="swatch-hex">rgba(107,63,160,0.08)</div>
+            <div class="swatch-use">All borders and dividers — subtle purple tint</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>The ONE Rule on Purple:</strong> <code>#6B3FA0</code> appears in <strong>exactly two places</strong> per page: (1) the primary CTA button background, and (2) one italicised accent word in the hero headline. Nowhere else. No purple gradients. No purple section backgrounds. No purple icons.
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         3. TYPOGRAPHY
+    ════════════════════════════════════════ -->
+    <section class="section" id="typography">
+      <div class="section-header">
+        <div class="section-number">03</div>
+        <h2 class="section-title">Typography</h2>
+        <p class="section-subtitle">Two typefaces. No exceptions. Instrument Serif owns display. Geist owns UI.</p>
+      </div>
+
+      <div class="code-block"><span class="comment">/* Import */</span>
+@import url(<span class="string">'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap'</span>);
+
+<span class="comment">/* CSS Variables */</span>
+<span class="property">--font-display</span>: <span class="string">'Instrument Serif'</span>, Georgia, serif;
+<span class="property">--font-ui</span>:      <span class="string">'Geist'</span>, system-ui, -apple-system, sans-serif;</div>
+
+      <h3 class="subsection">Type Scale</h3>
+      <div class="code-block"><span class="property">--text-hero</span>:    clamp(<span class="value">52px</span>, <span class="value">6.5vw</span>, <span class="value">88px</span>);   <span class="comment">/* Main H1 */</span>
+<span class="property">--text-section</span>: clamp(<span class="value">38px</span>, <span class="value">4vw</span>, <span class="value">60px</span>);    <span class="comment">/* H2 sections */</span>
+<span class="property">--text-subhead</span>: clamp(<span class="value">16px</span>, <span class="value">1.5vw</span>, <span class="value">20px</span>);  <span class="comment">/* Lead paragraph */</span>
+<span class="property">--text-body</span>:    <span class="value">16px</span>;                         <span class="comment">/* Default body */</span>
+<span class="property">--text-small</span>:   <span class="value">14px</span>;                         <span class="comment">/* Labels, meta */</span>
+<span class="property">--text-xs</span>:      <span class="value">12px</span>;                         <span class="comment">/* Captions, pills */</span></div>
+
+      <h3 class="subsection">Type Specimens</h3>
+
+      <div class="type-specimen">
+        <div class="type-label">Hero Headline (H1) — Instrument Serif 400</div>
+        <div style="font-family:'Instrument Serif',serif; font-size:clamp(36px,4vw,56px); font-weight:400; letter-spacing:-0.025em; line-height:1.06; color:#0A0A0A;">
+          When a nurse calls in sick at 6am,<br>
+          it's <em style="font-style:italic;color:#6B3FA0;">already fixed.</em>
+        </div>
+        <div class="type-meta">Instrument Serif · 400 · letter-spacing: -0.025em · line-height: 1.06</div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-label">Section Title (H2) — Instrument Serif 400</div>
+        <div style="font-family:'Instrument Serif',serif; font-size:clamp(28px,3vw,42px); font-weight:400; letter-spacing:-0.02em; line-height:1.1; color:#0A0A0A;">
+          Built for the operators <em style="font-style:italic;color:#6B3FA0;">who can't wait.</em>
+        </div>
+        <div class="type-meta">Instrument Serif · 400 · letter-spacing: -0.02em · line-height: 1.1</div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-label">Body Copy — Geist 400</div>
+        <div style="font-family:'Geist',sans-serif; font-size:17px; font-weight:400; line-height:1.7; color:#6B7280; max-width:480px;">
+          Quickflows agents detect coverage gaps, match the right staff, and close shifts in under 30 seconds — before anyone picks up a phone.
+        </div>
+        <div class="type-meta">Geist · 400 · line-height: 1.7 · color: --color-ink-muted</div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-label">UI Labels / Nav — Geist 500</div>
+        <div style="display:flex;gap:24px;align-items:center;">
+          <span style="font-family:'Geist',sans-serif;font-size:14px;font-weight:500;color:#0A0A0A;">How it works</span>
+          <span style="font-family:'Geist',sans-serif;font-size:14px;font-weight:500;color:#0A0A0A;">Pricing</span>
+          <span style="font-family:'Geist',sans-serif;font-size:14px;font-weight:500;color:#6B7280;">Industries</span>
+          <span style="font-family:'Geist',sans-serif;font-size:12px;font-weight:500;color:#A0A0A0;letter-spacing:0.07em;text-transform:uppercase;">Section Label</span>
+        </div>
+        <div class="type-meta">Geist · 500 · Used for: nav links, buttons, badges, table headers</div>
+      </div>
+
+      <div class="callout">
+        <strong>Never bold Instrument Serif.</strong> Weight 400 is correct at display size — the stroke contrast of the typeface handles hierarchy without needing bold. Never write headlines in all-caps.
+      </div>
+
+      <h3 class="subsection">Headline Pattern</h3>
+      <div class="code-block"><span class="comment">/* Standard two-line headline pattern */</span>
+&lt;<span class="keyword">h1</span> class=<span class="string">"headline"</span>&gt;
+  Your ops team's chaos,&lt;<span class="keyword">br</span>&gt;
+  &lt;<span class="keyword">em</span> class=<span class="string">"headline-em"</span>&gt;already fixed.&lt;/<span class="keyword">em</span>&gt;
+&lt;/<span class="keyword">h1</span>&gt;
+
+<span class="comment">/* CSS */</span>
+<span class="property">.headline</span> {
+  font-family: <span class="string">'Instrument Serif'</span>, serif;
+  font-size: clamp(<span class="value">52px</span>, <span class="value">6.5vw</span>, <span class="value">88px</span>);
+  font-weight: <span class="value">400</span>;
+  letter-spacing: <span class="value">-0.025em</span>;
+  line-height: <span class="value">1.06</span>;
+  color: <span class="value">#0A0A0A</span>;
+}
+<span class="property">.headline-em</span> {
+  font-style: <span class="value">italic</span>;
+  color: <span class="value">#6B3FA0</span>; <span class="comment">/* ONLY here */</span>
+}</div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         4. LOGO SYSTEM
+    ════════════════════════════════════════ -->
+    <section class="section" id="logo-system">
+      <div class="section-header">
+        <div class="section-number">04</div>
+        <h2 class="section-title">Logo System</h2>
+        <p class="section-subtitle">Three variants. Each serves a specific surface. Never improvise.</p>
+      </div>
+
+      <div class="logo-grid">
+        <div class="logo-card bg-light">
+          <img src="Logo_original.svg" alt="Quickflows Original Logo" style="width:140px;height:auto;">
+          <div class="logo-card-label">Original (Purple)</div>
+        </div>
+        <div class="logo-card bg-grid">
+          <img src="Logo_dark.svg" alt="Quickflows Dark Logo" style="width:140px;height:auto;">
+          <div class="logo-card-label">Dark (Ink)</div>
+        </div>
+        <div class="logo-card bg-dark">
+          <img src="Logo_white.svg" alt="Quickflows White Logo" style="width:140px;height:auto;">
+          <div class="logo-card-label" style="color:rgba(255,255,255,0.35);">White</div>
+        </div>
+      </div>
+
+      <h3 class="subsection">Variant Usage Rules</h3>
+      <div class="logo-usage-grid">
+        <div class="logo-usage-card">
+          <div class="logo-usage-title">Logo Original (#4B0083)</div>
+          <div class="logo-usage-desc">Use on white (<code>#FFFFFF</code>) surfaces only — card backgrounds, modals, product UI panels. Never use on the page background grid.</div>
+        </div>
+        <div class="logo-usage-card">
+          <div class="logo-usage-title">Logo Dark (#101010)</div>
+          <div class="logo-usage-desc">Primary choice for the page background (<code>#F9F8FF</code>) and the grid texture. High contrast without purple competition. Default for marketing materials.</div>
+        </div>
+        <div class="logo-usage-card">
+          <div class="logo-usage-title">Logo White</div>
+          <div class="logo-usage-desc">Use only on dark surfaces (<code>#0A0A0A</code> or very dark brand backgrounds). Footer, dark-mode contexts, or dark-colored product panels.</div>
+        </div>
+        <div class="logo-usage-card logo-dont">
+          <div class="logo-usage-title">❌ Never</div>
+          <div class="logo-usage-desc">Do not stretch, rotate, recolor, or add effects to any logo variant. Do not use on low-contrast backgrounds. Do not use Original on the grid background.</div>
+        </div>
+      </div>
+
+      <h3 class="subsection">In-App Logomark (30×30px)</h3>
+      <p>The navigation uses a simplified in-code logomark — a dark rounded square with a white SVG icon — not the full SVG file. This ensures crisp rendering at small sizes.</p>
+      <div class="code-block"><span class="comment">/* Nav logomark — built in code, not an image file */</span>
+<span class="property">.logo-mark</span> {
+  width: <span class="value">30px</span>; height: <span class="value">30px</span>;
+  background: <span class="value">#0A0A0A</span>;
+  border-radius: <span class="value">7px</span>;
+  display: flex; align-items: center; justify-content: center;
+}
+<span class="comment">/* Wordmark uses Geist 600 */</span>
+<span class="property">.logo-name</span> {
+  font-family: <span class="string">'Geist'</span>, sans-serif;
+  font-size: <span class="value">15px</span>;
+  font-weight: <span class="value">600</span>;
+  color: <span class="value">#0A0A0A</span>;
+  letter-spacing: <span class="value">-0.025em</span>;
+}</div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         5. LAYOUT & SPACING
+    ════════════════════════════════════════ -->
+    <section class="section" id="layout-spacing">
+      <div class="section-header">
+        <div class="section-number">05</div>
+        <h2 class="section-title">Layout & Spacing</h2>
+        <p class="section-subtitle">A centered, single-column page philosophy. Structure comes from typography, not layout complexity.</p>
+      </div>
+
+      <div class="code-block"><span class="property">--max-width</span>:   <span class="value">1120px</span>;  <span class="comment">/* Content container max width */</span>
+<span class="property">--gutter</span>:      <span class="value">40px</span>;    <span class="comment">/* Horizontal page padding */</span>
+<span class="property">--section-gap</span>: <span class="value">120px</span>;   <span class="comment">/* Vertical spacing between sections */</span></div>
+
+      <h3 class="subsection">Layout Philosophy</h3>
+      <div class="principles-grid">
+        <div class="principle-card">
+          <div class="principle-title">Centered Hero</div>
+          <p class="principle-desc">Headline + subhead + CTAs are always centered. Product UI panel appears below the copy, contained in a frame — never beside it in a two-column layout.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-title">Text Max Width</div>
+          <p class="principle-desc">Text-only passages cap at 680px for readability. Headlines can run wider. The product panel caps at 1000px for visual presence.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-title">No Background Shifts</div>
+          <p class="principle-desc">The background color never changes between sections. The grid texture is the constant background throughout the page. Surface elevation is achieved with white cards, not background color changes.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-title">Product Panel Borders</div>
+          <p class="principle-desc">Screenshots live in white panels: <code>border: 1px solid rgba(107,63,160,0.08)</code> and <code>border-radius: 16px</code>. Never free-floating.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         6. BACKGROUND GRID SYSTEM
+    ════════════════════════════════════════ -->
+    <section class="section" id="background-grid">
+      <div class="section-header">
+        <div class="section-number">06</div>
+        <h2 class="section-title">Background Grid System</h2>
+        <p class="section-subtitle">The grid is the texture of this brand. It creates depth, structure, and precision without color.</p>
+      </div>
+
+      <div class="code-block"><span class="comment">/* Applied globally to body — NEVER override this */</span>
+<span class="property">body</span> {
+  background-color: <span class="value">#F9F8FF</span>;
+  background-image:
+    linear-gradient(<span class="value">rgba(107,63,160,0.04)</span> <span class="value">1px</span>, transparent <span class="value">1px</span>),
+    linear-gradient(<span class="value">90deg</span>, <span class="value">rgba(107,63,160,0.04)</span> <span class="value">1px</span>, transparent <span class="value">1px</span>);
+  background-size: <span class="value">44px 44px</span>;
+}</div>
+
+      <h3 class="subsection">Grid Demo</h3>
+      <div class="grid-demo">
+        <div class="grid-demo-bg">
+          <div class="grid-surface">Surface card on grid</div>
+          <div class="grid-surface" style="box-shadow: 0 8px 40px rgba(107,63,160,0.08);">Elevated panel on grid</div>
+          <div class="grid-surface" style="border-color: rgba(107,63,160,0.12); box-shadow: 0 24px 80px rgba(107,63,160,0.12);">High elevation on grid</div>
+        </div>
+      </div>
+
+      <h3 class="subsection">Grid Rules</h3>
+      <div class="principles-grid">
+        <div class="principle-card">
+          <div class="principle-title">Grid Is Constant</div>
+          <p class="principle-desc">The 44px grid never disappears between sections. It is the consistent fabric of the entire page. Do not add <code>background: white</code> to sections — that would hide the grid.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-title">Surface Elevation</div>
+          <p class="principle-desc">White card surfaces (<code>#FFFFFF</code>) sit on the grid and create visual lift through contrast with the <code>#F9F8FF</code> background — no shadow needed at rest.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-title">Grid Color Token</div>
+          <p class="principle-desc">Grid lines use <code>rgba(107,63,160,0.04)</code> — just 4% brand purple opacity. This is the <code>--color-grid</code> token. Never make the grid darker; it should be barely perceptible.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-title">Grid Alignment</div>
+          <p class="principle-desc">UI elements do not need to snap to the 44px grid. The grid is a visual texture, not a layout constraint. However, spacing multiples of 8px or 12px are encouraged.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         7. SHADOW SYSTEM
+    ════════════════════════════════════════ -->
+    <section class="section" id="shadow-system">
+      <div class="section-header">
+        <div class="section-number">07</div>
+        <h2 class="section-title">Shadow System</h2>
+        <p class="section-subtitle">Four elevation levels. Only the border changes for Level 0 and 1. Shadows are rare and intentional.</p>
+      </div>
+
+      <div class="shadow-row">
+        <div class="shadow-card s0">
+          <div class="shadow-level">Level 0</div>
+          <div class="shadow-name">Flat</div>
+          <div class="shadow-use">Default card state. No shadow — just the border.</div>
+          <div class="shadow-code">border: 1px solid rgba(107,63,160,0.08);<br>box-shadow: none;</div>
+        </div>
+        <div class="shadow-card s1">
+          <div class="shadow-level">Level 1</div>
+          <div class="shadow-name">Lifted</div>
+          <div class="shadow-use">Hover states, subtle focus. Near-invisible lift.</div>
+          <div class="shadow-code">border: 1px solid rgba(107,63,160,0.10);<br>box-shadow: 0 2px 8px rgba(107,63,160,0.04);</div>
+        </div>
+        <div class="shadow-card s2">
+          <div class="shadow-level">Level 2</div>
+          <div class="shadow-name">Elevated</div>
+          <div class="shadow-use">Feature panels, dropdown menus.</div>
+          <div class="shadow-code">border: 1px solid rgba(107,63,160,0.10);<br>box-shadow: 0 8px 40px rgba(107,63,160,0.08);</div>
+        </div>
+        <div class="shadow-card s3">
+          <div class="shadow-level">Level 3</div>
+          <div class="shadow-name">High</div>
+          <div class="shadow-use">Hero product panel, modals only.</div>
+          <div class="shadow-code">border: 1px solid #E9E3FA;<br>box-shadow: 0 24px 80px rgba(107,63,160,0.12);</div>
+        </div>
+      </div>
+
+      <h3 class="subsection">Shadow Rules</h3>
+      <div class="callout">
+        <strong>Heavy drop shadows are banned.</strong> This design communicates precision through borders and whitespace — not dramatic shadows. The purple-tinted shadow palette (rgba values, not black) keeps shadows on-brand. If you're reaching for a large, high-opacity shadow, reconsider the component's elevation logic.
+      </div>
+
+      <div class="code-block"><span class="comment">/* ❌ NEVER — generic black shadow */</span>
+box-shadow: <span class="value">0 4px 20px rgba(0,0,0,0.2)</span>;
+
+<span class="comment">/* ✅ CORRECT — brand-tinted, low opacity */</span>
+box-shadow: <span class="value">0 8px 40px rgba(107,63,160,0.08)</span>;  <span class="comment">/* Level 2 */</span>
+box-shadow: <span class="value">0 24px 80px rgba(107,63,160,0.12)</span>; <span class="comment">/* Level 3 */</span></div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         8. PROGRESSIVE BLUR SYSTEM
+    ════════════════════════════════════════ -->
+    <section class="section" id="progressive-blur">
+      <div class="section-header">
+        <div class="section-number">08</div>
+        <h2 class="section-title">Progressive Blur System</h2>
+        <p class="section-subtitle">Blur is used in three specific, intentional ways. Each serves a different purpose.</p>
+      </div>
+
+      <h3 class="subsection">Type 1 — Nav Glass Blur</h3>
+      <p>The sticky navigation uses <code>backdrop-filter: blur(20px)</code> on a semi-transparent background to create a floating glass effect as the user scrolls. This is the most visible use of blur.</p>
+
+      <div class="blur-demos" style="grid-template-columns: 1fr;">
+        <div class="blur-card">
+          <div class="blur-background">
+            <div style="position:absolute;top:20px;left:50%;transform:translateX(-50%);font-family:'Instrument Serif',serif;font-size:28px;color:rgba(10,10,10,0.3);">Page content behind nav</div>
+            <div class="blur-layer">
+              <div class="nav-demo-logo" style="margin:0;">
+                <div class="nav-demo-mark" style="width:22px;height:22px;">
+                  <svg width="10" height="10" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 3C10 3 16 7.5 16 12C16 15.3 13.3 18 10 18" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="10" cy="10" r="2.5" fill="white"/>
+                  </svg>
+                </div>
+                <span style="font-size:12px;font-weight:600;letter-spacing:-0.02em;">Quickflows.ai</span>
+                <span style="font-size:12px;color:#6B7280;margin-left:20px;">How it works</span>
+                <span style="font-size:12px;color:#6B7280;margin-left:16px;">Pricing</span>
+              </div>
+            </div>
+          </div>
+          <div class="blur-info">
+            <div class="blur-info-title">Navigation Glass Blur</div>
+            <div class="blur-info-code">
+              background: rgba(249,248,255,0.88);<br>
+              backdrop-filter: blur(20px);<br>
+              -webkit-backdrop-filter: blur(20px);<br>
+              border-bottom: 1px solid rgba(107,63,160,0.08);
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="subsection">Type 2 — Edge Softening (Horizontal Scroll)</h3>
+      <p>When content overflows horizontally (trust bar, feature lists, logo rows), apply CSS gradient masks at the left and right edges to softly fade content at viewport boundaries.</p>
+
+      <div class="edge-blur-demo">
+        <div class="edge-blur-left"></div>
+        <div class="edge-blur-content">
+          <span class="edge-blur-item">Bala Cynwyd HC</span>
+          <span style="width:1px;height:14px;background:#E9E3FA;flex-shrink:0;"></span>
+          <span class="edge-blur-item">Metropolitan Medical</span>
+          <span style="width:1px;height:14px;background:#E9E3FA;flex-shrink:0;"></span>
+          <span class="edge-blur-item">Sunrise Retail</span>
+          <span style="width:1px;height:14px;background:#E9E3FA;flex-shrink:0;"></span>
+          <span class="edge-blur-item">Global Logistics Co.</span>
+          <span style="width:1px;height:14px;background:#E9E3FA;flex-shrink:0;"></span>
+          <span class="edge-blur-item">TechCorp Mfg</span>
+        </div>
+        <div class="edge-blur-right"></div>
+      </div>
+
+      <div class="code-block"><span class="comment">/* Edge softening — CSS gradient masks */</span>
+<span class="property">.trust-bar</span> {
+  position: relative;
+  overflow: hidden;
+}
+<span class="property">.trust-bar::before</span>,
+<span class="property">.trust-bar::after</span> {
+  content: <span class="string">''</span>;
+  position: absolute;
+  top: <span class="value">0</span>; height: <span class="value">100%</span>;
+  width: <span class="value">80px</span>;
+  z-index: <span class="value">1</span>;
+}
+<span class="property">.trust-bar::before</span> {
+  left: <span class="value">0</span>;
+  background: linear-gradient(<span class="value">90deg</span>, <span class="value">#F9F8FF</span> <span class="value">0%</span>, transparent <span class="value">100%</span>);
+}
+<span class="property">.trust-bar::after</span> {
+  right: <span class="value">0</span>;
+  background: linear-gradient(<span class="value">-90deg</span>, <span class="value">#F9F8FF</span> <span class="value">0%</span>, transparent <span class="value">100%</span>);
+}</div>
+
+      <h3 class="subsection">Type 3 — Depth Gradient (Hero Panel Transition)</h3>
+      <p>The hero product panel uses an upward gradient shadow to create depth as the page meets the panel. This is a visual separator that doesn't break the grid background.</p>
+
+      <div class="code-block"><span class="comment">/* Hero product frame — upward gradient shadow */</span>
+<span class="property">.product-frame</span> {
+  background: <span class="value">#fff</span>;
+  border: <span class="value">1px solid #E9E3FA</span>;
+  border-radius: <span class="value">20px 20px 0 0</span>;
+  box-shadow:
+    <span class="value">0 -1px 0 0 #E9E3FA</span>,
+    <span class="value">0  0  0 1px #fff</span>,
+    <span class="value">0 -8px 40px rgba(107,63,160,0.06)</span>,     <span class="comment">/* near shadow */</span>
+    <span class="value">0 -24px 80px rgba(107,63,160,0.04)</span>;    <span class="comment">/* far glow */</span>
+}
+
+<span class="comment">/* Modals use stronger blur + dark overlay */</span>
+<span class="property">.modal-backdrop</span> {
+  background: <span class="value">rgba(10,10,10,0.4)</span>;
+  backdrop-filter: <span class="value">blur(8px)</span>;
+}</div>
+
+      <div class="callout">
+        <strong>Progressive, not abrupt.</strong> Every blur in this system uses soft falloff — either through opacity (backdrop-filter) or gradient masks. Hard edges break the editorial calm. If a transition feels sudden, add gradient opacity transitions on both entry and exit.
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         9. AESTHETIC PRINCIPLES
+    ════════════════════════════════════════ -->
+    <section class="section" id="aesthetic-principles">
+      <div class="section-header">
+        <div class="section-number">09</div>
+        <h2 class="section-title">Aesthetic Principles</h2>
+        <p class="section-subtitle">The invisible rules that make everything feel intentional.</p>
+      </div>
+
+      <div class="principles-grid">
+        <div class="principle-card">
+          <div class="principle-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <rect x="2" y="2" width="12" height="12" rx="2" stroke="#6B3FA0" stroke-width="1.5"/>
+              <path d="M5 8h6" stroke="#6B3FA0" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="principle-title">Editorial Restraint</div>
+          <p class="principle-desc">Every element must justify its presence. If you can remove it and the design still communicates clearly, remove it. The absence of clutter is not laziness — it is respect for the reader.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 13V5l5-3 5 3v8" stroke="#6B3FA0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="principle-title">Negative Space as Design</div>
+          <p class="principle-desc">Generous whitespace between sections (120px) is not empty space — it is breathing room. The grid texture fills the void with subtle structure so emptiness never feels unfinished.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="6" stroke="#6B3FA0" stroke-width="1.5"/>
+              <path d="M8 5v3l2 2" stroke="#6B3FA0" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="principle-title">Precision Over Decoration</div>
+          <p class="principle-desc">A 1px border at 8% opacity is more elegant than a pattern overlay. Use exact values, not approximations. Borders, spacing, and radii should be deliberate.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M2 4h12M2 8h8M2 12h10" stroke="#6B3FA0" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="principle-title">Typography as UI</div>
+          <p class="principle-desc">Hierarchy is expressed through size, weight, and color — not decorative containers. A muted 10px all-caps label communicates "secondary" without a pill or icon.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 8h8M4 4h4M4 12h6" stroke="#6B3FA0" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="principle-title">Functional Color</div>
+          <p class="principle-desc">Color carries meaning: green for done/positive, amber for pending/warning, blue for in-progress, brand purple for the one most important action. Color decoration is a violation.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 2v4M8 10v4M2 8h4M10 8h4" stroke="#6B3FA0" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="principle-title">Contained Product UI</div>
+          <p class="principle-desc">Product screenshots and UI mockups live inside clean panels with browser chrome. They never float freely, never have floating feature chips around them, and never overlap section content.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         10. COMPONENT SYSTEM
+    ════════════════════════════════════════ -->
+    <section class="section" id="components">
+      <div class="section-header">
+        <div class="section-number">10</div>
+        <h2 class="section-title">Component System</h2>
+        <p class="section-subtitle">Build components with a single philosophy: minimal surface, maximum clarity.</p>
+      </div>
+
+      <h3 class="subsection" id="navigation">Navigation</h3>
+      <div class="nav-demo">
+        <div class="nav-demo-logo">
+          <div class="nav-demo-mark">
+            <svg width="12" height="12" viewBox="0 0 20 20" fill="none">
+              <path d="M10 3C10 3 16 7.5 16 12C16 15.3 13.3 18 10 18" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="10" cy="10" r="2.5" fill="white"/>
+            </svg>
+          </div>
+          <span class="nav-demo-name">Quickflows.ai</span>
+        </div>
+        <div class="nav-demo-links">
+          <span class="nav-demo-link">How it works</span>
+          <span class="nav-demo-link">Industries</span>
+          <span class="nav-demo-link">Pricing</span>
+        </div>
+        <button class="nav-demo-cta">Book a demo</button>
+      </div>
+
+      <div class="code-block"><span class="property">nav</span> {
+  height: <span class="value">60px</span>;
+  background: <span class="value">rgba(249,248,255,0.88)</span>;
+  backdrop-filter: <span class="value">blur(20px)</span>;
+  border-bottom: <span class="value">1px solid rgba(107,63,160,0.08)</span>;
+  position: <span class="value">sticky</span>; top: <span class="value">0</span>; z-index: <span class="value">100</span>;
+}</div>
+
+      <h3 class="subsection" id="buttons">Buttons</h3>
+      <div class="btn-showcase">
+        <button class="btn-primary-demo">Book a 20-min demo</button>
+        <button class="btn-secondary-demo">Learn more</button>
+        <button class="btn-ghost-demo">Sign in</button>
+      </div>
+
+      <div class="code-block"><span class="comment">/* Primary — one per section max */</span>
+<span class="property">.btn-primary</span> {
+  background: <span class="value">#6B3FA0</span>;
+  color: <span class="value">#fff</span>;
+  font-family: <span class="string">'Geist'</span>, sans-serif;
+  font-size: <span class="value">15px</span>; font-weight: <span class="value">500</span>;
+  padding: <span class="value">14px 28px</span>; border-radius: <span class="value">10px</span>;
+  border: none; letter-spacing: <span class="value">0.01em</span>;
+  transition: opacity <span class="value">0.15s ease</span>;
+}
+<span class="property">.btn-primary:hover</span> { opacity: <span class="value">0.88</span>; }
+
+<span class="comment">/* Secondary / Ghost */</span>
+<span class="property">.btn-secondary</span> {
+  background: transparent; color: <span class="value">#0A0A0A</span>;
+  font-size: <span class="value">15px</span>; font-weight: <span class="value">500</span>;
+  padding: <span class="value">14px 24px</span>; border-radius: <span class="value">10px</span>;
+  border: <span class="value">1px solid rgba(107,63,160,0.15)</span>;
+  transition: border-color <span class="value">0.15s ease</span>;
+}
+<span class="property">.btn-secondary:hover</span> { border-color: <span class="value">rgba(107,63,160,0.35)</span>; }</div>
+
+      <h3 class="subsection" id="cards-panels">Cards & Panels</h3>
+      <div class="card-demo">
+        <div style="font-size:11px;font-weight:600;color:#A0A0A0;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:10px;">Card Example</div>
+        <div style="font-size:15px;font-weight:600;color:#0A0A0A;margin-bottom:6px;">Shifts Filled Today</div>
+        <div style="font-size:36px;font-weight:600;letter-spacing:-0.03em;color:#0A0A0A;">34</div>
+        <div style="font-size:12px;color:#16A34A;margin-top:4px;">↑ 12% vs yesterday</div>
+      </div>
+
+      <div class="code-block"><span class="property">.card</span> {
+  background: <span class="value">#ffffff</span>;
+  border: <span class="value">1px solid rgba(107,63,160,0.08)</span>;
+  border-radius: <span class="value">16px</span>;
+  padding: <span class="value">24px</span>;
+  <span class="comment">/* NO box-shadow at rest */</span>
+}
+
+<span class="comment">/* Elevated (feature panels, product screenshots) */</span>
+<span class="property">.card-elevated</span> {
+  box-shadow: <span class="value">0 8px 40px rgba(107,63,160,0.08)</span>;
+  border-radius: <span class="value">16px</span>;
+  border: <span class="value">1px solid rgba(107,63,160,0.10)</span>;
+}
+
+<span class="comment">/* Hard rules on border-radius */</span>
+<span class="comment">/* Max 16px on cards | Max 12px on inner panels */</span></div>
+
+      <h3 class="subsection" id="pills-badges">Pills & Badges</h3>
+      <div class="pill-row">
+        <div class="eyebrow-demo"><span class="eyebrow-dot"></span> AI agents resolving shifts now</div>
+      </div>
+      <div class="pill-row">
+        <span class="pill pill-open">Open</span>
+        <span class="pill pill-filling">Filling</span>
+        <span class="pill pill-done">Resolved</span>
+        <span class="pill pill-brand">AI reco</span>
+      </div>
+
+      <div class="code-block"><span class="comment">/* Eyebrow pill — hero only */</span>
+<span class="property">.eyebrow</span> {
+  display: inline-flex; align-items: center; gap: <span class="value">7px</span>;
+  font-size: <span class="value">12px</span>; font-weight: <span class="value">500</span>; letter-spacing: <span class="value">0.04em</span>;
+  color: <span class="value">#6B3FA0</span>;
+  background: <span class="value">rgba(107,63,160,0.07)</span>;
+  border: <span class="value">1px solid rgba(107,63,160,0.15)</span>;
+  padding: <span class="value">5px 13px</span>; border-radius: <span class="value">999px</span>;
+}
+
+<span class="comment">/* Status pills — inside product UI only */</span>
+<span class="property">.pill-open</span>    { background: <span class="value">#FFF3CD</span>; color: <span class="value">#856404</span>; }
+<span class="property">.pill-filling</span> { background: <span class="value">#E8F4FD</span>; color: <span class="value">#0C63A4</span>; }
+<span class="property">.pill-done</span>    { background: <span class="value">#D1FAE5</span>; color: <span class="value">#065F46</span>; }</div>
+
+      <h3 class="subsection" id="product-ui">Product UI Mockup Style</h3>
+      <div class="principles-grid">
+        <div class="principle-card">
+          <div class="principle-title">Browser Frame</div>
+          <p class="principle-desc">Outer wrapper mimics browser chrome: 3 dot circles (R/Y/G in pastel) + URL bar in <code>rgba(0,0,0,0.04)</code> strip. Signals "this is software."</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-title">Dashboard Panel</div>
+          <p class="principle-desc"><code>border-radius: 12px</code>, <code>border: 1px solid rgba(107,63,160,0.1)</code>, <code>box-shadow: 0 24px 80px rgba(107,63,160,0.12)</code>. White inner background always.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-title">Sidebar</div>
+          <p class="principle-desc">Background <code>#FAFAFA</code>, nav items in Geist 14px muted. Active item: <code>#0A0A0A</code> with <code>border-left: 2px solid #6B3FA0</code>. No other purple in sidebar.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-title">Agent Avatars</div>
+          <p class="principle-desc">28px circles, <code>border: 2px solid #fff</code>. Used in clusters in shift tables. Never generic robot icons — styled circular avatars only.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         11. ANIMATION
+    ════════════════════════════════════════ -->
+    <section class="section" id="animation">
+      <div class="section-header">
+        <div class="section-number">11</div>
+        <h2 class="section-title">Animation System</h2>
+        <p class="section-subtitle">One easing. One direction. Vertical fade-up only. No bouncing. No sliding sideways.</p>
+      </div>
+
+      <div class="code-block"><span class="comment">/* The only entrance animation permitted */</span>
+@keyframes <span class="keyword">fadeUp</span> {
+  from { opacity: <span class="value">0</span>; transform: translateY(<span class="value">24px</span>); }
+  to   { opacity: <span class="value">1</span>; transform: translateY(<span class="value">0</span>); }
+}
+<span class="property">.animate-in</span> {
+  animation: <span class="value">fadeUp 0.7s cubic-bezier(.22,.61,.36,1) both</span>;
+}
+
+<span class="comment">/* Stagger delays — maximum 4 elements */</span>
+<span class="property">.delay-1</span> { animation-delay: <span class="value">0.1s</span>; }
+<span class="property">.delay-2</span> { animation-delay: <span class="value">0.2s</span>; }
+<span class="property">.delay-3</span> { animation-delay: <span class="value">0.35s</span>; }
+<span class="property">.delay-4</span> { animation-delay: <span class="value">0.5s</span>; }</div>
+
+      <div class="principles-grid">
+        <div class="principle-card">
+          <div class="principle-title">Easing Only</div>
+          <p class="principle-desc"><code>cubic-bezier(.22,.61,.36,1)</code> — this is the only permitted easing for entrance animations. No ease-in-out. No spring physics.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-title">Hover Transitions</div>
+          <p class="principle-desc">Short and linear: <code>transition: opacity 0.15s ease</code> or <code>color 0.15s</code>. Never animate layout properties (width, height, margin) on hover.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-title">Eyebrow Pulse</div>
+          <p class="principle-desc">The living dot in the hero eyebrow uses a 2.5s opacity pulse: <code>0%,100%{opacity:1} 50%{opacity:.25}</code>. This is the only repeating animation on the page.</p>
+        </div>
+        <div class="principle-card">
+          <div class="principle-title">No Slide Effects</div>
+          <p class="principle-desc">No slide-from-left, slide-from-right, or scale entrances. Subtle vertical fade-up only. No bounce. No spring. These gestures undermine the calm, premium tone.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         12. HARD RULES
+    ════════════════════════════════════════ -->
+    <section class="section" id="hard-rules">
+      <div class="section-header">
+        <div class="section-number">12</div>
+        <h2 class="section-title">Hard Rules</h2>
+        <p class="section-subtitle">Non-negotiable. If you're about to break one of these, stop and re-read the brief.</p>
+      </div>
+
+      <table class="rules-table">
+        <tr>
+          <th style="width:45%">❌ Never Do</th>
+          <th>✅ Do Instead</th>
+        </tr>
+        <tr>
+          <td>Purple gradient backgrounds</td>
+          <td><code>#F9F8FF</code> + subtle 44px grid texture throughout</td>
+        </tr>
+        <tr>
+          <td>Two-column hero layout</td>
+          <td>Centered headline above product panel — single column always</td>
+        </tr>
+        <tr>
+          <td>Sora, Poppins, DM Sans, Inter, Space Grotesk</td>
+          <td>Instrument Serif (display) + Geist (UI) — no exceptions</td>
+        </tr>
+        <tr>
+          <td>Purple body text or body links</td>
+          <td><code>#0A0A0A</code> ink, <code>#6B6B6B</code> muted — purple is for one CTA and one headline word</td>
+        </tr>
+        <tr>
+          <td>Multiple purple CTA buttons per section</td>
+          <td>One primary purple CTA per section maximum</td>
+        </tr>
+        <tr>
+          <td>Floating feature chips around screenshots</td>
+          <td>Clean contained product panel only — no floating annotations</td>
+        </tr>
+        <tr>
+          <td>Heavy drop shadows with black/grey color</td>
+          <td>Brand-tinted shadows: <code>rgba(107,63,160,0.08–0.12)</code></td>
+        </tr>
+        <tr>
+          <td>All-caps Instrument Serif headlines</td>
+          <td>Mixed case, weight 400 only — never bold the display font</td>
+        </tr>
+        <tr>
+          <td><code>border-radius</code> above 16px on containers</td>
+          <td>Max 16px on cards, max 12px on inner panels, 10px on buttons</td>
+        </tr>
+        <tr>
+          <td>Emoji or icon overload in body content</td>
+          <td>Restrained — only where structurally necessary (nav icons, status dots)</td>
+        </tr>
+        <tr>
+          <td>Changing background color between sections</td>
+          <td>The grid background is constant — elevation comes from white cards</td>
+        </tr>
+        <tr>
+          <td>Large/opacity-heavy backdrop-filter blur</td>
+          <td>Nav uses blur(20px) at 88% opacity. Modals use blur(8px). Never more.</td>
+        </tr>
+        <tr>
+          <td>Spring/bounce animations</td>
+          <td>Vertical fade-up with <code>cubic-bezier(.22,.61,.36,1)</code> only</td>
+        </tr>
+      </table>
+
+      <div class="callout callout-danger">
+        <strong>The purple rule is absolute.</strong> If you're about to add purple to anything other than (1) the primary CTA button background or (2) one italic word in a headline — stop. Purple must be rare to remain impactful.
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         13. SECTION ORDER
+    ════════════════════════════════════════ -->
+    <section class="section" id="section-order">
+      <div class="section-header">
+        <div class="section-number">13</div>
+        <h2 class="section-title">Landing Page Section Order</h2>
+        <p class="section-subtitle">Build these 10 sections in sequence. Order is not negotiable.</p>
+      </div>
+
+      <ol class="section-order-list">
+        <li class="section-order-item">
+          <div class="order-num">01</div>
+          <div class="order-info">
+            <div class="order-title">Navigation</div>
+            <div class="order-desc">Sticky, blurred, logo + links + CTA. Height: 60px. backdrop-filter: blur(20px).</div>
+          </div>
+        </li>
+        <li class="section-order-item">
+          <div class="order-num">02</div>
+          <div class="order-info">
+            <div class="order-title">Hero</div>
+            <div class="order-desc">Centered eyebrow + H1 + subhead + 2 CTAs + trust bar + product dashboard panel. This is the hero-prototype.html reference.</div>
+          </div>
+        </li>
+        <li class="section-order-item">
+          <div class="order-num">03</div>
+          <div class="order-info">
+            <div class="order-title">Trust Bar</div>
+            <div class="order-desc">"Trusted by teams at:" + 5–6 greyscale logos. Edge softening blur on horizontal scroll.</div>
+          </div>
+        </li>
+        <li class="section-order-item">
+          <div class="order-num">04</div>
+          <div class="order-info">
+            <div class="order-title">Problem / Tension</div>
+            <div class="order-desc">3-column pain points in white cards on the grid. Minimal icons (14px, muted). No color.</div>
+          </div>
+        </li>
+        <li class="section-order-item">
+          <div class="order-num">05</div>
+          <div class="order-info">
+            <div class="order-title">Solution</div>
+            <div class="order-desc">Centered Instrument Serif section title + 3 benefit cards. One inline CTA button.</div>
+          </div>
+        </li>
+        <li class="section-order-item">
+          <div class="order-num">06</div>
+          <div class="order-info">
+            <div class="order-title">Product Showcase</div>
+            <div class="order-desc">Full-width product screenshot in browser frame. Level 3 shadow. No floating chips.</div>
+          </div>
+        </li>
+        <li class="section-order-item">
+          <div class="order-num">07</div>
+          <div class="order-info">
+            <div class="order-title">How It Works</div>
+            <div class="order-desc">3-step horizontal flow: numbered label + title + description. Minimal, no icons needed.</div>
+          </div>
+        </li>
+        <li class="section-order-item">
+          <div class="order-num">08</div>
+          <div class="order-info">
+            <div class="order-title">Stats</div>
+            <div class="order-desc">3 large number proof points. Instrument Serif numerals. Geist caption labels.</div>
+          </div>
+        </li>
+        <li class="section-order-item">
+          <div class="order-num">09</div>
+          <div class="order-info">
+            <div class="order-title">Testimonials</div>
+            <div class="order-desc">2–3 quote cards with name, role, company. White surface cards on the grid background.</div>
+          </div>
+        </li>
+        <li class="section-order-item">
+          <div class="order-num">10</div>
+          <div class="order-info">
+            <div class="order-title">CTA + Footer</div>
+            <div class="order-desc">Large closing Instrument Serif headline + one primary CTA button. Then nav links + legal in Geist 12px muted.</div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="divider"></div>
+
+      <div style="padding: 24px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; display: flex; align-items: flex-start; gap: 16px; margin-top: 24px;">
+        <div style="width: 36px; height: 36px; background: rgba(107,63,160,0.07); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 2v12M2 8h12" stroke="#6B3FA0" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div style="font-size: 13px; font-weight: 600; color: #0A0A0A; margin-bottom: 4px;">Reference File</div>
+          <div style="font-size: 13px; color: #6B6B6B; line-height: 1.6;">
+            <code>hero-prototype.html</code> is the validated hero implementation. Use it as the style reference for all other sections. Every spacing, shadow, animation timing, and color decision in that file is the ground truth.
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom padding -->
+      <div style="height: 80px;"></div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// Highlight active nav link on scroll
+const sections = document.querySelectorAll('.section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+function updateActive() {
+  const scrollY = window.scrollY + 80;
+  sections.forEach(section => {
+    const top = section.offsetTop;
+    const height = section.offsetHeight;
+    const id = section.getAttribute('id');
+    if (scrollY >= top && scrollY < top + height) {
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + id) {
+          link.classList.add('active');
+        }
+      });
+    }
+  });
+}
+window.addEventListener('scroll', updateActive, { passive: true });
+updateActive();
+</script>
+</body>
+</html>
