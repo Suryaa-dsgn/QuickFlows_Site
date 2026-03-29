@@ -46,17 +46,13 @@ export function Nav() {
       >
         {/* Logo */}
         <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
-          <div style={{
-            width: 30, height: 30,
-            background: 'var(--color-ink)',
-            borderRadius: 7,
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-          }}>
-            <svg width="13" height="13" viewBox="0 0 20 20" fill="none">
-              <path d="M10 3C10 3 16 7.5 16 12C16 15.3 13.3 18 10 18" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-              <circle cx="10" cy="10" r="2.5" fill="white"/>
-            </svg>
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/Qf logo_black.svg"
+            alt=""
+            aria-hidden="true"
+            style={{ height: 28, width: 'auto', display: 'block' }}
+          />
           <span style={{ fontFamily: 'var(--font-ui)', fontSize: 15, fontWeight: 600, letterSpacing: '-0.025em', color: 'var(--color-ink)' }}>
             Quickflows.ai
           </span>

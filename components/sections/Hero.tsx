@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ease, dur, stagger } from '@/lib/motion.config'
 import { OperationsDashboard } from '@/components/ui/OperationsDashboard'
+import { FlickeringGrid } from '@/components/ui/FlickeringGrid'
 
 const CYCLING_WORDS = [
   'Cover open shifts',
@@ -17,7 +18,6 @@ export function Hero() {
   const [cycleIdx, setCycleIdx] = useState(0)
   const [exiting,  setExiting]  = useState(false)
 
-  // Cycling label — every 2.8s
   useEffect(() => {
     const timer = setInterval(() => {
       setExiting(true)
@@ -44,6 +44,7 @@ export function Hero() {
       id="hero"
       aria-label="Hero"
       style={{
+        position:       'relative',
         minHeight:      '100vh',
         display:        'flex',
         flexDirection:  'column',
@@ -51,10 +52,41 @@ export function Hero() {
         justifyContent: 'flex-start',
         padding:        '96px 40px 0',
         textAlign:      'center',
+        overflow:       'hidden',
       }}
     >
+      {/* ── Flickering grid background ── */}
+      <div
+        aria-hidden="true"
+        style={{
+          position:   'absolute',
+          inset:      0,
+          zIndex:     0,
+          /* Radial gradient mask — bright centre, fades to transparent at edges */
+          WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 40%, white 10%, transparent 90%)',
+          maskImage:       'radial-gradient(ellipse 80% 60% at 50% 40%, white 10%, transparent 90%)',
+        }}
+      >
+        <FlickeringGrid
+          color="#6B3FA0"
+          maxOpacity={0.12}
+          flickerChance={0.08}
+          squareSize={4}
+          gridGap={5}
+          style={{ width: '100%', height: '100%' }}
+        />
+      </div>
+
+      {/* ── All hero content sits above the grid ── */}
       <motion.div
-        style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}
+        style={{
+          position:       'relative',
+          zIndex:         1,
+          display:        'flex',
+          flexDirection:  'column',
+          alignItems:     'center',
+          width:          '100%',
+        }}
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -90,12 +122,12 @@ export function Hero() {
         <motion.p
           variants={itemVariants}
           style={{
-            fontFamily: 'var(--font-ui)',
-            fontSize:   17,
-            fontWeight: 400,
-            lineHeight: 1.7,
-            color:      '#6B7280',
-            maxWidth:   520,
+            fontFamily:   'var(--font-ui)',
+            fontSize:     17,
+            fontWeight:   400,
+            lineHeight:   1.7,
+            color:        '#6B7280',
+            maxWidth:     520,
             marginBottom: 16,
           }}
         >
@@ -108,30 +140,31 @@ export function Hero() {
         <motion.div
           variants={itemVariants}
           style={{
-            height:     34,
-            marginBottom: 24,
-            display:    'flex',
-            alignItems: 'center',
+            height:         34,
+            marginBottom:   24,
+            display:        'flex',
+            alignItems:     'center',
             justifyContent: 'center',
-            overflow:   'hidden',
+            overflow:       'hidden',
           }}
         >
           <div
             style={{
-              display:        'inline-flex',
-              alignItems:     'center',
-              gap:            8,
-              fontFamily:     'var(--font-ui)',
-              fontSize:       13,
-              fontWeight:     500,
-              color:          'var(--color-ink-muted)',
-              background:     'var(--color-surface)',
-              border:         '1px solid var(--color-border-mid)',
-              borderRadius:   999,
-              padding:        '6px 16px',
-              opacity:        exiting ? 0 : 1,
-              transform:      exiting ? 'translateY(-10px)' : 'translateY(0)',
-              transition:     'opacity 0.25s ease, transform 0.25s cubic-bezier(0.4,0,0.2,1)',
+              display:      'inline-flex',
+              alignItems:   'center',
+              gap:          8,
+              fontFamily:   'var(--font-ui)',
+              fontSize:     13,
+              fontWeight:   500,
+              color:        'var(--color-ink-muted)',
+              background:   'rgba(255,255,255,0.85)',
+              backdropFilter: 'blur(8px)',
+              border:       '1px solid var(--color-border-mid)',
+              borderRadius: 999,
+              padding:      '6px 16px',
+              opacity:      exiting ? 0 : 1,
+              transform:    exiting ? 'translateY(-10px)' : 'translateY(0)',
+              transition:   'opacity 0.25s ease, transform 0.25s cubic-bezier(0.4,0,0.2,1)',
             }}
             aria-live="polite"
             aria-atomic="true"
