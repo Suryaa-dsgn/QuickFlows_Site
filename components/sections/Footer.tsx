@@ -200,14 +200,17 @@ export function Footer() {
       </div>
 
       {/* ── Bottom bar ── */}
-      <div style={{
-        borderTop:  '1px solid var(--color-border)',
-        padding:    '16px 40px',
-        display:    'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        background: 'var(--color-bg)',
-      }}>
+      <div
+        className="footer-bottom"
+        style={{
+          borderTop:  '1px solid var(--color-border)',
+          padding:    '16px 40px',
+          display:    'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          background: 'var(--color-bg)',
+        }}
+      >
         <span style={{ fontFamily: 'var(--font-ui)', fontSize: 12, color: 'var(--color-ink-faint)' }}>
           © 2026 Quickflows AI Solutions. All rights reserved.
         </span>
@@ -256,8 +259,7 @@ export function Footer() {
           .footer-nav { flex-wrap: wrap !important; gap: 32px !important; justify-content: flex-start !important; }
         }
         @media (max-width: 480px) {
-          #footer [style*="padding: 56px 40px"] { padding: 48px 24px 32px !important; }
-          #footer [style*="padding: 16px 40px"] { padding: 14px 24px !important; }
+          .footer-upper { padding: 48px 20px 32px !important; }
         }
       `}</style>
     </footer>

@@ -114,6 +114,7 @@ export function Testimonials() {
                   if (diff > 50) go(activeIdx + 1)
                   else if (diff < -50) go(activeIdx - 1)
                 }}
+                className="testimonial-card"
                 style={{
                   background:   'var(--color-surface)',
                   border:       '1px solid var(--color-border)',

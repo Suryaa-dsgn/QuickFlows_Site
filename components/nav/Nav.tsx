@@ -25,6 +25,7 @@ export function Nav() {
   return (
     <>
       <nav
+        className="nav-root"
         style={{
           position:   'fixed',
           top:        0,

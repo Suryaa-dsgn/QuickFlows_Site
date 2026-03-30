@@ -94,7 +94,7 @@ function DesktopStickyScroll() {
 
       ScrollTrigger.create({
         trigger:    sectionRef.current,
-        start:      'top top',
+        start:      'top top+=64', // offset by nav height so content clears the fixed nav
         end:        `+=${AGENTS.length * 100}%`,
         pin:        true,
         pinSpacing: true,

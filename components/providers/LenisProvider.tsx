@@ -16,24 +16,21 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
     if (isMobile || prefersReduced) return
 
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.1,        // spring-like interpolation — more natural than duration-based
       smoothWheel: true,
-      touchInertiaMultiplier: 0, // smoothTouch: false equivalent
     })
 
-    // Sync Lenis with GSAP ticker for ScrollTrigger integration
+    // Sync Lenis scroll position with GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update)
 
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000)
-    })
-
+    // Store reference — MUST be the same fn passed to both add() and remove()
+    const rafFn = (time: number) => lenis.raf(time * 1000)
+    gsap.ticker.add(rafFn)
     gsap.ticker.lagSmoothing(0)
 
     return () => {
       lenis.destroy()
-      gsap.ticker.remove((time) => lenis.raf(time * 1000))
+      gsap.ticker.remove(rafFn) // exact same reference — actually removes it now
     }
   }, [])
 

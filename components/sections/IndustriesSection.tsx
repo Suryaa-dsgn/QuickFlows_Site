@@ -71,20 +71,26 @@ export function IndustriesSection() {
         </motion.div>
 
         {/* Tab bar */}
-        <div style={{
-          display:        'flex',
-          justifyContent: 'center',
-          marginBottom:   48,
-        }}>
-          <div style={{
-            display:      'inline-flex',
-            background:   'var(--color-bg)',
-            border:       '1px solid var(--color-border)',
-            borderRadius: 12,
-            padding:      4,
-            gap:          0,
-            position:     'relative',
-          }}>
+        <div
+          className="industries-tab-outer"
+          style={{
+            display:        'flex',
+            justifyContent: 'center',
+            marginBottom:   48,
+          }}
+        >
+          <div
+            className="industries-tab-inner"
+            style={{
+              display:      'inline-flex',
+              background:   'var(--color-bg)',
+              border:       '1px solid var(--color-border)',
+              borderRadius: 12,
+              padding:      4,
+              gap:          0,
+              position:     'relative',
+            }}
+          >
             {TABS.map((tab) => {
               const isActive = activeTab === tab
               return (
@@ -180,9 +186,6 @@ export function IndustriesSection() {
         @media (max-width: 767px) {
           #industries { padding: 72px 24px !important; }
           .industry-grid { grid-template-columns: 1fr !important; }
-        }
-        @media (max-width: 640px) {
-          #industries [role="tablist"] { flex-direction: column; }
         }
       `}</style>
     </section>

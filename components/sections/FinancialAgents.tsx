@@ -97,6 +97,7 @@ function AgentRow({
       variants={textAnim}
       initial="hidden"
       animate={inView ? 'visible' : 'hidden'}
+      className="financial-text"
       style={{
         flex: '0 0 48%',
         display: 'flex',
@@ -188,6 +189,7 @@ function AgentRow({
       animate={inView ? 'visible' : 'hidden'}
       whileHover={{ scale: 1.02 }}
       transition={{ type: 'tween', duration: 0.4, ease: ease.primary }}
+      className="financial-img"
       style={{ flex: '0 0 52%', minHeight: 380 }}
     >
       <Mockup />
@@ -197,6 +199,7 @@ function AgentRow({
   return (
     <div
       ref={ref}
+      className="financial-row"
       style={{
         display:        'flex',
         alignItems:     'center',
@@ -274,14 +277,6 @@ export function FinancialAgents() {
       <style>{`
         @media (max-width: 767px) {
           #financial-agents { padding: 72px 24px 0 !important; }
-          #financial-agents [style*="flex: 0 0"] {
-            flex: 1 1 100% !important;
-            padding: 0 !important;
-          }
-          #financial-agents > div > div > div {
-            flex-direction: column !important;
-            gap: 24px !important;
-          }
         }
       `}</style>
     </section>

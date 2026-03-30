@@ -35,8 +35,13 @@ export function Hero() {
   }
 
   const itemVariants = {
-    hidden:  { opacity: 0, y: 24 },
-    visible: { opacity: 1, y: 0, transition: { duration: dur.slow, ease: ease.primary } },
+    hidden:  { opacity: 0, filter: 'blur(14px)', y: 10 },
+    visible: {
+      opacity: 1,
+      filter:  'blur(0px)',
+      y:       0,
+      transition: { duration: 0.85, ease: ease.primary },
+    },
   }
 
   return (
@@ -149,6 +154,7 @@ export function Hero() {
           }}
         >
           <div
+            className="hero-cycling-pill"
             style={{
               display:      'inline-flex',
               alignItems:   'center',
@@ -170,7 +176,7 @@ export function Hero() {
             aria-atomic="true"
           >
             <span style={{ color: 'var(--color-ink-faint)' }}>↳</span>
-            <span>Agents working right now:</span>
+            <span className="hero-cycling-label">Agents working right now:</span>
             <strong style={{ color: 'var(--color-ink)' }}>{CYCLING_WORDS[cycleIdx]}</strong>
           </div>
         </motion.div>
@@ -209,20 +215,59 @@ export function Hero() {
             animate={{ y: [0, -8, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1.4 }}
           >
-            <OperationsDashboard />
+            <div className="hero-dash-scale">
+              <OperationsDashboard />
+            </div>
           </motion.div>
         </motion.div>
       </motion.div>
 
-      {/* Mobile overrides */}
+      {/* Mobile & tablet overrides */}
       <style>{`
+        /* ── Tablet ── */
+        @media (max-width: 1023px) {
+          #hero { padding: 96px 32px 0 !important; }
+        }
+
+        /* ── Mobile ── */
         @media (max-width: 767px) {
-          #hero { padding: 112px 24px 0 !important; }
-          #hero h1 { font-size: clamp(40px, 10vw, 52px) !important; }
-          #hero p  { font-size: 15px !important; }
-          #hero-cta-primary, #hero-cta-secondary {
-            width: 100%; justify-content: center;
+          #hero { padding: 96px 20px 48px !important; }
+
+          /* Headline */
+          #hero h1 {
+            font-size: clamp(34px, 9vw, 46px) !important;
+            line-height: 1.08 !important;
+            margin-bottom: 14px !important;
           }
+
+          /* Subtext */
+          #hero p {
+            font-size: 15px !important;
+            line-height: 1.65 !important;
+            max-width: 100% !important;
+            margin-bottom: 14px !important;
+          }
+
+          /* Cycling pill — shrink text slightly */
+          .hero-cycling-pill {
+            font-size: 12px !important;
+            padding: 5px 12px !important;
+            gap: 6px !important;
+          }
+
+          /* CTAs — full width, stacked */
+          #hero-cta-primary,
+          #hero-cta-secondary {
+            width: 100% !important;
+            justify-content: center !important;
+          }
+        }
+
+        /* ── Very small phones (< 380px) ── */
+        @media (max-width: 380px) {
+          #hero h1 { font-size: clamp(30px, 8vw, 34px) !important; }
+          /* Hide the static label text, keep only the cycling word */
+          .hero-cycling-label { display: none !important; }
         }
       `}</style>
     </section>
