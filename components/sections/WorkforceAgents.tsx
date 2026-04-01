@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { motion, AnimatePresence, useInView } from 'framer-motion'
-import { TrendingDown, MessageCircle, Calendar, MapPin, CheckSquare, RefreshCw, Shield } from 'lucide-react'
+import { useRef } from 'react'
+import { motion, useInView } from 'framer-motion'
+import { ArrowRight, TrendingUp } from 'lucide-react'
 import {
   BurnoutMockup, StaffAssistMockup, SchedulerMockup,
   VisitVerificationMockup, AutoApprovalMockup, AutoSwapMockup, CredentialingMockup,
@@ -12,363 +12,320 @@ import { ease, dur } from '@/lib/motion.config'
 /* ── Agent data ── */
 const AGENTS = [
   {
-    name:       'Staff Burnout Prevention',
-    descriptor: 'Proactively stops attrition before it starts',
-    icon:       TrendingDown,
-    bullets:    ['Detects overtime spikes and schedule overloads', 'Monitors sentiment signals across your workforce', 'Flags high-risk fatigue scenarios before callouts happen', 'Recommends workload redistribution in real time'],
-    impact:     'Lower turnover, improved morale, fewer last-minute disruptions',
-    Mockup:     BurnoutMockup,
+    label:   'Staff Burnout Prevention',
+    name:    ['Catch attrition before it', 'becomes a callout.'],
+    subline: 'Proactively detect fatigue, overtime spikes, and morale risks before they cost you a shift.',
+    bullets: [
+      'Detects overtime spikes and schedule overloads automatically',
+      'Monitors sentiment signals across your workforce',
+      'Flags high-risk fatigue scenarios before callouts happen',
+      'Recommends workload redistribution in real time',
+    ],
+    impact: 'Lower turnover, improved morale, fewer last-minute disruptions',
+    cta:    'Learn more',
+    href:   '#workforce-agents',
+    Mockup: BurnoutMockup,
   },
   {
-    name:       'StaffAssist',
-    descriptor: 'AI assistant every frontline worker can talk to',
-    icon:       MessageCircle,
-    bullets:    ['Answers schedule & policy queries instantly', 'Accepts PTO requests and shift swap initiations', 'Shows open shifts filtered by eligibility', 'Works via SMS, app, or web — no training needed'],
-    impact:     'Reduced coordination friction, empowered staff, improved transparency',
-    Mockup:     StaffAssistMockup,
+    label:   'StaffAssist',
+    name:    ['An AI assistant every frontline', 'worker can talk to.'],
+    subline: 'Answer schedule queries, accept swap requests, and surface open shifts — no training needed.',
+    bullets: [
+      'Answers schedule & policy queries instantly',
+      'Accepts PTO requests and shift swap initiations',
+      'Shows open shifts filtered by eligibility',
+      'Works via SMS, app, or web — no training needed',
+    ],
+    impact: 'Reduced coordination friction, empowered staff, improved transparency',
+    cta:    'Learn more',
+    href:   '#workforce-agents',
+    Mockup: StaffAssistMockup,
   },
   {
-    name:       'Scheduler Assist',
-    descriptor: 'Builds optimized schedules before you ask',
-    icon:       Calendar,
-    bullets:    ['Identifies coverage gaps proactively before shifts start', 'Auto-generates optimized schedules with zero conflicts', 'Recommends best-fit staff by skill, cert & availability', 'Simulates schedule impact before publishing'],
-    impact:     'Faster cycles, reduced agency dependency, fewer unfilled shifts',
-    Mockup:     SchedulerMockup,
+    label:   'Scheduler Assist',
+    name:    ['Optimized schedules built', 'before you ask.'],
+    subline: 'Identify coverage gaps, generate conflict-free schedules, and simulate impact before publishing.',
+    bullets: [
+      'Identifies coverage gaps proactively before shifts start',
+      'Auto-generates optimized schedules with zero conflicts',
+      'Recommends best-fit staff by skill, cert & availability',
+      'Simulates schedule impact before publishing',
+    ],
+    impact: 'Faster cycles, reduced agency dependency, fewer unfilled shifts',
+    cta:    'Learn more',
+    href:   '#workforce-agents',
+    Mockup: SchedulerMockup,
   },
   {
-    name:       'Visit Verification',
-    descriptor: 'GPS-verified compliance on every visit',
-    icon:       MapPin,
-    bullets:    ['GPS & time-based EVV validation at every check-in', 'Captures images for additional verification', 'Flags missed or shortened visits before billing syncs', 'Verified data flows directly into billing pipeline'],
-    impact:     'Reduced compliance risk, faster reimbursements, fraud prevention',
-    Mockup:     VisitVerificationMockup,
+    label:   'Visit Verification',
+    name:    ['GPS-verified compliance', 'on every visit.'],
+    subline: 'EVV validation at every check-in — flags missed visits before billing syncs, every time.',
+    bullets: [
+      'GPS & time-based EVV validation at every check-in',
+      'Captures images for additional verification',
+      'Flags missed or shortened visits before billing syncs',
+      'Verified data flows directly into billing pipeline',
+    ],
+    impact: 'Reduced compliance risk, faster reimbursements, fraud prevention',
+    cta:    'Learn more',
+    href:   '#workforce-agents',
+    Mockup: VisitVerificationMockup,
   },
   {
-    name:       'Auto Approval',
-    descriptor: 'Routine approvals that run themselves',
-    icon:       CheckSquare,
-    bullets:    ['Auto-approves compliant shift interests instantly', 'Handles time-off requests against coverage rules', 'Checks license, overtime, and compliance before approval', 'Escalates only genuine exceptions — zero noise'],
-    impact:     'Reduced admin burden, faster decision cycles, standardized governance',
-    Mockup:     AutoApprovalMockup,
+    label:   'Auto Approval',
+    name:    ['Routine approvals that', 'run themselves.'],
+    subline: 'Compliant shift interests, time-off requests, and license checks — handled without a human in the loop.',
+    bullets: [
+      'Auto-approves compliant shift interests instantly',
+      'Handles time-off requests against coverage rules',
+      'Checks license, overtime, and compliance before approval',
+      'Escalates only genuine exceptions — zero noise',
+    ],
+    impact: 'Reduced admin burden, faster decision cycles, standardized governance',
+    cta:    'Learn more',
+    href:   '#workforce-agents',
+    Mockup: AutoApprovalMockup,
   },
   {
-    name:       'AutoSwap',
-    descriptor: 'Optimizes every internal swap intelligently',
-    icon:       RefreshCw,
-    bullets:    ['Suggests highest-match internal swaps automatically', 'Minimizes overtime across the whole schedule', 'Matches skills, certifications, and unit experience', 'Ensures compliance is verified before confirmation'],
-    impact:     'Increased internal utilization, reduced agency cost',
-    Mockup:     AutoSwapMockup,
+    label:   'AutoSwap',
+    name:    ['Every internal swap,', 'optimized intelligently.'],
+    subline: 'Suggest highest-match swaps, minimize overtime, and verify compliance — before confirmation.',
+    bullets: [
+      'Suggests highest-match internal swaps automatically',
+      'Minimizes overtime across the whole schedule',
+      'Matches skills, certifications, and unit experience',
+      'Ensures compliance is verified before confirmation',
+    ],
+    impact: 'Increased internal utilization, reduced agency cost',
+    cta:    'Learn more',
+    href:   '#workforce-agents',
+    Mockup: AutoSwapMockup,
   },
   {
-    name:       'Physician Credentialing',
-    descriptor: 'Never let a credential expire again',
-    icon:       Shield,
-    bullets:    ['Tracks license & certification expirations across all providers', 'Verifies credentials against regulatory databases', 'Automates renewal reminders before deadlines', 'Maintains audit-ready documentation at all times'],
-    impact:     'Reduced compliance risk, faster onboarding, minimized legal exposure',
-    Mockup:     CredentialingMockup,
+    label:   'Physician Credentialing',
+    name:    ['Never let a credential', 'expire again.'],
+    subline: 'Track license expirations, verify against databases, automate renewals, stay audit-ready.',
+    bullets: [
+      'Tracks license & certification expirations across all providers',
+      'Verifies credentials against regulatory databases',
+      'Automates renewal reminders before deadlines',
+      'Maintains audit-ready documentation at all times',
+    ],
+    impact: 'Reduced compliance risk, faster onboarding, minimized legal exposure',
+    cta:    'Learn more',
+    href:   '#workforce-agents',
+    Mockup: CredentialingMockup,
   },
 ]
 
-/* ──────────────────────────────────────
-   Desktop sticky scroll section
-────────────────────────────────────── */
-function DesktopStickyScroll() {
-  const sectionRef = useRef<HTMLDivElement>(null)
-  const [activeIdx, setActiveIdx] = useState(0)
-  const [prevIdx, setPrevIdx]     = useState(0)
+/* ── Alternating row ── */
+function AgentRow({
+  agent,
+  index,
+}: {
+  agent: typeof AGENTS[number]
+  index: number
+}) {
+  const ref    = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, margin: '-8% 0px' })
+  const isEven = index % 2 === 0
+  const { Mockup } = agent
 
-  useEffect(() => {
-    // Only run on desktop
-    if (window.matchMedia('(max-width: 1023px)').matches) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const textAnim = {
+    hidden:  { opacity: 0, x: isEven ? -40 : 40 },
+    visible: { opacity: 1, x: 0, transition: { duration: dur.slow, ease: ease.primary } },
+  }
+  const imgAnim = {
+    hidden:  { opacity: 0, x: isEven ? 40 : -40 },
+    visible: { opacity: 1, x: 0, transition: { duration: dur.slow, ease: ease.primary, delay: 0.1 } },
+  }
 
-    let gsap: typeof import('gsap').default
-    let ScrollTrigger: typeof import('gsap/ScrollTrigger').default
+  const textCol = (
+    <motion.div
+      variants={textAnim}
+      initial="hidden"
+      animate={inView ? 'visible' : 'hidden'}
+      className="financial-text"
+      style={{
+        flex: '0 0 48%',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        gap: 20,
+        padding: isEven ? '0 48px 0 0' : '0 0 0 48px',
+      }}
+    >
+      {/* Eyebrow */}
+      <div className="section-eyebrow">{agent.label}</div>
 
-    import('gsap').then(g => {
-      gsap = g.default
-      return import('gsap/ScrollTrigger')
-    }).then(st => {
-      ScrollTrigger = st.default
-      gsap.registerPlugin(ScrollTrigger)
+      {/* Agent name (Instrument Serif) */}
+      <h3 style={{
+        fontFamily:    'var(--font-display)',
+        fontSize:      'clamp(24px, 2.5vw, 32px)',
+        fontWeight:    400,
+        letterSpacing: '-0.02em',
+        lineHeight:    1.1,
+        color:         'var(--color-ink)',
+        margin:        0,
+      }}>
+        {agent.name[0]}<br />
+        <em style={{ fontStyle: 'italic', color: 'var(--color-brand)' }}>{agent.name[1]}</em>
+      </h3>
 
-      ScrollTrigger.create({
-        trigger:    sectionRef.current,
-        start:      'top top+=64', // offset by nav height so content clears the fixed nav
-        end:        `+=${AGENTS.length * 100}%`,
-        pin:        true,
-        pinSpacing: true,
-        onUpdate:   (self) => {
-          const idx = Math.min(Math.floor(self.progress * AGENTS.length), AGENTS.length - 1)
-          setActiveIdx(prev => {
-            if (prev !== idx) setPrevIdx(prev)
-            return idx
-          })
-        },
-      })
-    })
+      {/* Subline */}
+      <p style={{ fontFamily: 'var(--font-ui)', fontSize: 16, fontWeight: 500, lineHeight: 1.65, color: 'var(--color-ink-muted)', margin: 0 }}>
+        {agent.subline}
+      </p>
 
-    return () => {
-      import('gsap/ScrollTrigger').then(st => {
-        st.default.getAll().forEach(t => t.kill())
-      })
-    }
-  }, [])
+      {/* Bullets */}
+      <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
+        {agent.bullets.map(b => (
+          <li key={b} style={{ display: 'flex', gap: 10, fontSize: 14, color: 'var(--color-ink-muted)', lineHeight: 1.5 }}>
+            <span style={{ color: 'var(--color-ink-faint)', flexShrink: 0, marginTop: 2 }}>—</span>
+            {b}
+          </li>
+        ))}
+      </ul>
 
-  const { Mockup } = AGENTS[activeIdx]
+      {/* Business Impact */}
+      <div style={{
+        display:    'flex',
+        alignItems: 'flex-start',
+        gap:        10,
+        padding:    '12px 14px',
+        background: 'rgba(5,150,105,0.05)',
+        border:     '1px solid rgba(5,150,105,0.15)',
+        borderRadius: 10,
+      }}>
+        <TrendingUp size={15} color="#059669" style={{ flexShrink: 0, marginTop: 2 }} />
+        <span style={{ fontSize: 13, color: '#065F46', lineHeight: 1.5 }}>{agent.impact}</span>
+      </div>
+
+      {/* Ghost CTA */}
+      <motion.a
+        href={agent.href}
+        style={{
+          display:        'inline-flex',
+          alignItems:     'center',
+          gap:            6,
+          fontSize:       14,
+          fontWeight:     500,
+          color:          'var(--color-brand)',
+          textDecoration: 'none',
+          alignSelf:      'flex-start',
+        }}
+        whileHover="hovered"
+        initial="rest"
+        animate="rest"
+      >
+        {agent.cta}
+        <motion.span
+          variants={{ rest: { x: 0 }, hovered: { x: 4 } }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
+          style={{ display: 'flex', alignItems: 'center' }}
+        >
+          <ArrowRight size={14} />
+        </motion.span>
+      </motion.a>
+    </motion.div>
+  )
+
+  const imgCol = (
+    <motion.div
+      variants={imgAnim}
+      initial="hidden"
+      animate={inView ? 'visible' : 'hidden'}
+      whileHover={{ scale: 1.02 }}
+      transition={{ type: 'tween', duration: 0.4, ease: ease.primary }}
+      className="financial-img"
+      style={{ flex: '0 0 52%', minHeight: 380 }}
+    >
+      <Mockup />
+    </motion.div>
+  )
 
   return (
     <div
-      ref={sectionRef}
+      ref={ref}
+      className="financial-row"
       style={{
-        display:    'none',
-        height:     '100vh',
-        padding:    '0 40px',
-        alignItems: 'center',
-        maxWidth:   'var(--max-width)',
-        margin:     '0 auto',
+        display:        'flex',
+        alignItems:     'center',
+        minHeight:      480,
+        gap:            0,
+        padding:        '56px 0',
+        borderBottom:   '1px solid var(--color-border)',
       }}
-      className="workforce-desktop"
     >
-      {/* Left — agent tab list */}
-      <div style={{ width: '38%', paddingRight: 48, flexShrink: 0 }}>
-        <div style={{ marginBottom: 40 }}>
-          <div className="section-eyebrow">Workforce Agents</div>
-          <h2 style={{
-            fontFamily:    'var(--font-display)',
-            fontSize:      'clamp(32px, 3.2vw, 46px)',
-            fontWeight:    400,
-            letterSpacing: '-0.02em',
-            lineHeight:    1.1,
-            color:         'var(--color-ink)',
-          }}>
-            Seven agents.<br />
-            One workforce that{' '}
-            <em style={{ fontStyle: 'italic', color: 'var(--color-brand)' }}>runs itself.</em>
-          </h2>
-        </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-          {AGENTS.map((agent, i) => {
-            const Icon = agent.icon
-            const isActive = i === activeIdx
-            return (
-              <div
-                key={agent.name}
-                style={{
-                  padding:        '12px 14px',
-                  borderRadius:   10,
-                  borderLeft:     isActive ? '2px solid var(--color-brand)' : '2px solid transparent',
-                  background:     isActive ? 'rgba(107,63,160,0.05)' : 'transparent',
-                  opacity:        isActive ? 1 : 0.4,
-                  cursor:         'default',
-                  display:        'flex',
-                  alignItems:     'center',
-                  gap:            12,
-                  transition:     'opacity 300ms ease, background 300ms ease, border-color 300ms ease',
-                }}
-              >
-                <Icon
-                  size={16}
-                  color={isActive ? 'var(--color-brand)' : 'var(--color-ink-muted)'}
-                  style={{ flexShrink: 0 }}
-                />
-                <div>
-                  <div style={{
-                    fontFamily: 'var(--font-ui)',
-                    fontSize:   13,
-                    fontWeight: isActive ? 600 : 400,
-                    color:      isActive ? 'var(--color-ink)' : 'var(--color-ink-muted)',
-                    marginBottom: 2,
-                  }}>
-                    {agent.name}
-                  </div>
-                  {isActive && (
-                    <div style={{ fontSize: 11, color: 'var(--color-ink-faint)' }}>
-                      {agent.descriptor}
-                    </div>
-                  )}
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      </div>
-
-      {/* Right — mockup + info */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 20, height: '80vh', maxHeight: 700 }}>
-        {/* Mockup crossfade */}
-        <div style={{ flex: 1, position: 'relative', minHeight: 0 }}>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeIdx}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0,  y: -12 }}
-              transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
-              style={{ position: 'absolute', inset: 0 }}
-            >
-              <Mockup />
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Agent info */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={`info-${activeIdx}`}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-            style={{
-              background:   'var(--color-surface)',
-              border:       '1px solid var(--color-border)',
-              borderRadius: 14,
-              padding:      '20px 24px',
-            }}
-          >
-            <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-ink)', marginBottom: 10 }}>
-              {AGENTS[activeIdx].name}
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
-              {AGENTS[activeIdx].bullets.map(b => (
-                <span key={b} style={{
-                  fontSize: 11, color: 'var(--color-ink-muted)',
-                  background: 'var(--color-bg)',
-                  border: '1px solid var(--color-border)',
-                  borderRadius: 999, padding: '3px 10px',
-                }}>
-                  {b}
-                </span>
-              ))}
-            </div>
-            <div style={{ fontSize: 11, color: 'var(--color-brand)', fontWeight: 500 }}>
-              💼 {AGENTS[activeIdx].impact}
-            </div>
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      <style>{`
-        .workforce-desktop { display: flex !important; }
-        @media (max-width: 1023px) { .workforce-desktop { display: none !important; } }
-      `}</style>
+      {isEven ? <>{textCol}{imgCol}</> : <>{imgCol}{textCol}</>}
     </div>
   )
 }
 
-/* ──────────────────────────────────────
-   Mobile swipeable carousel
-────────────────────────────────────── */
-function MobileCarousel() {
-  const [activeIdx, setActiveIdx] = useState(0)
-  const dragStart = useRef(0)
-
-  const goTo = (idx: number) => setActiveIdx(Math.max(0, Math.min(AGENTS.length - 1, idx)))
+/* ── Main section ── */
+export function WorkforceAgents() {
+  const headRef    = useRef<HTMLDivElement>(null)
+  const headInView = useInView(headRef, { once: true, margin: '-8% 0px' })
 
   return (
-    <div className="workforce-mobile" style={{ display: 'none', padding: '72px 0 48px' }}>
-      <div style={{ textAlign: 'center', padding: '0 24px', marginBottom: 36 }}>
-        <div className="section-eyebrow" style={{ marginBottom: 12 }}>Workforce Agents</div>
-        <h2 style={{
-          fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 8vw, 38px)',
-          fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.1,
-          color: 'var(--color-ink)',
-        }}>
-          Seven agents.<br />
-          <em style={{ fontStyle: 'italic', color: 'var(--color-brand)' }}>One workforce that runs itself.</em>
-        </h2>
-      </div>
-
-      {/* Card */}
-      <AnimatePresence mode="wait">
+    <section
+      id="workforce-agents"
+      aria-labelledby="workforce-heading"
+      style={{ padding: '96px 40px 0', background: 'var(--color-bg)' }}
+    >
+      <div style={{ maxWidth: 'var(--max-width)', margin: '0 auto' }}>
+        {/* Section headline */}
         <motion.div
-          key={activeIdx}
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -40 }}
-          transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-          drag="x"
-          dragConstraints={{ left: 0, right: 0 }}
-          onDragStart={(_, info) => { dragStart.current = info.point.x }}
-          onDragEnd={(_, info) => {
-            const diff = dragStart.current - info.point.x
-            if (diff > 50) goTo(activeIdx + 1)
-            else if (diff < -50) goTo(activeIdx - 1)
-          }}
-          style={{ padding: '0 24px', cursor: 'grab' }}
+          ref={headRef}
+          style={{ textAlign: 'center', marginBottom: 72 }}
+          initial={{ opacity: 0, y: 40 }}
+          animate={headInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: dur.slow, ease: ease.primary }}
         >
-          {/* Mockup */}
-          <div style={{ height: 360, marginBottom: 16 }}>
-            {(() => { const { Mockup } = AGENTS[activeIdx]; return <Mockup /> })()}
-          </div>
-
-          {/* Info */}
-          <div style={{
-            background: 'var(--color-surface)', border: '1px solid var(--color-border)',
-            borderRadius: 14, padding: '18px 20px',
-          }}>
-            <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--color-ink)', marginBottom: 6 }}>
-              {AGENTS[activeIdx].name}
-            </div>
-            <div style={{ fontSize: 12, color: 'var(--color-ink-muted)', marginBottom: 10 }}>
-              {AGENTS[activeIdx].descriptor}
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-              {AGENTS[activeIdx].bullets.map(b => (
-                <div key={b} style={{ fontSize: 12, color: 'var(--color-ink-muted)', display: 'flex', gap: 8 }}>
-                  <span style={{ color: 'var(--color-brand)', flexShrink: 0 }}>✓</span> {b}
-                </div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-      </AnimatePresence>
-
-      {/* Progress dots */}
-      <div style={{ display: 'flex', justifyContent: 'center', gap: 6, marginTop: 20 }}>
-        {AGENTS.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => goTo(i)}
-            aria-label={`Go to agent ${i + 1}`}
+          <div className="section-eyebrow" style={{ marginBottom: 16 }}>Workforce Operations</div>
+          <h2
+            id="workforce-heading"
             style={{
-              width: i === activeIdx ? 20 : 6,
-              height: 6, borderRadius: 99, border: 'none', cursor: 'pointer',
-              background: i === activeIdx ? 'var(--color-brand)' : 'rgba(107,63,160,0.2)',
-              transition: 'width 300ms ease, background 300ms ease', padding: 0,
+              fontFamily:    'var(--font-display)',
+              fontSize:      'var(--text-section)',
+              fontWeight:    400,
+              letterSpacing: '-0.02em',
+              lineHeight:    1.1,
+              color:         'var(--color-ink)',
+              marginBottom:  20,
             }}
-          />
+          >
+            Seven agents that handle every shift,<br />
+            <em style={{ fontStyle: 'italic', color: 'var(--color-brand)' }}>
+              credential, and staffing decision.
+            </em>
+          </h2>
+          <p style={{
+            fontFamily: 'var(--font-ui)',
+            fontSize:   17,
+            fontWeight: 400,
+            lineHeight: 1.7,
+            color:      '#6B7280',
+            maxWidth:   480,
+            margin:     '0 auto',
+          }}>
+            From the 6am callout to the last credential renewal — Quickflows handles your
+            workforce operations so your team can focus on people, not paperwork.
+          </p>
+        </motion.div>
+
+        {/* Agent rows */}
+        {AGENTS.map((agent, i) => (
+          <AgentRow key={agent.label} agent={agent} index={i} />
         ))}
       </div>
 
+      {/* Mobile overrides */}
       <style>{`
-        @media (max-width: 1023px) { .workforce-mobile { display: block !important; } }
+        @media (max-width: 767px) {
+          #workforce-agents { padding: 72px 24px 0 !important; }
+        }
       `}</style>
-    </div>
-  )
-}
-
-/* ──────────────────────────────────────
-   Main export
-────────────────────────────────────── */
-export function WorkforceAgents() {
-  const ref    = useRef<HTMLElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-5% 0px' })
-
-  return (
-    <motion.section
-      ref={ref}
-      id="workforce-agents"
-      aria-labelledby="workforce-heading"
-      initial={{ opacity: 0 }}
-      animate={inView ? { opacity: 1 } : {}}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)' }}
-    >
-      <DesktopStickyScroll />
-      <MobileCarousel />
-    </motion.section>
+    </section>
   )
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
@@ -8,6 +9,14 @@ import ScrollTrigger from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 export function LenisProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname()
+
+  // Refresh ScrollTrigger after client-side route changes so pinned sections
+  // recalculate their scroll positions correctly on new pages.
+  useEffect(() => {
+    ScrollTrigger.refresh()
+  }, [pathname])
+
   useEffect(() => {
     // Only smooth scroll on desktop
     const isMobile = window.matchMedia('(max-width: 1023px)').matches

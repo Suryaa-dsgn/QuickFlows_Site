@@ -247,7 +247,7 @@ export function PlatformOverview() {
             sub="From the 6am callout to the last shift of the month."
             agents={WORKFORCE_AGENTS}
             ctaLabel="Explore Workforce Agents"
-            ctaHref="/workforce"
+            ctaHref="/solutions/workforce"
             delay={0}
           />
 
@@ -257,7 +257,7 @@ export function PlatformOverview() {
             sub="Invoice matching, collections, contract enforcement, deal screening."
             agents={FINANCIAL_AGENTS}
             ctaLabel="Explore Financial Agents"
-            ctaHref="/financial"
+            ctaHref="/solutions/financial"
             delay={0.08}
           />
         </div>

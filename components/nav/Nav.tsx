@@ -2,25 +2,28 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
-
-const NAV_LINKS = [
-  { label: 'Products',   href: '#products'   },
-  { label: 'Workforce',  href: '#workforce'  },
-  { label: 'Financial',  href: '#financial'  },
-  { label: 'Industries', href: '#industries' },
-  { label: 'Pricing',    href: '#pricing'    },
-]
+import { OfferingsDropdown, OfferingsMobileAccordion } from '@/components/nav/NavDropdown'
+import { TOP_NAV_LINKS } from '@/lib/nav.config'
 
 export function Nav() {
-  const [scrolled,     setScrolled]     = useState(false)
-  const [menuOpen,     setMenuOpen]     = useState(false)
+  const [scrolled,  setScrolled]  = useState(false)
+  const [menuOpen,  setMenuOpen]  = useState(false)
+  const pathname                  = usePathname()
+
+  // On non-homepage routes nav is always opaque (no transparent phase)
+  const alwaysOpaque = pathname !== '/'
+  const isGlass      = scrolled || alwaysOpaque
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  // Close mobile menu on route change
+  useEffect(() => { setMenuOpen(false) }, [pathname])
 
   return (
     <>
@@ -37,10 +40,10 @@ export function Nav() {
           display:    'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          background: scrolled ? 'rgba(249,248,255,0.88)' : 'transparent',
-          backdropFilter: scrolled ? 'blur(20px)' : 'none',
-          WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
-          borderBottom: scrolled ? '1px solid var(--color-border)' : '1px solid transparent',
+          background: isGlass ? 'rgba(249,248,255,0.88)' : 'transparent',
+          backdropFilter: isGlass ? 'blur(20px)' : 'none',
+          WebkitBackdropFilter: isGlass ? 'blur(20px)' : 'none',
+          borderBottom: isGlass ? '1px solid var(--color-border)' : '1px solid transparent',
           transition: 'background 300ms ease, border-color 300ms ease',
         }}
         aria-label="Main navigation"
@@ -61,22 +64,29 @@ export function Nav() {
 
         {/* Desktop links */}
         <ul style={{ display: 'flex', alignItems: 'center', gap: 32, listStyle: 'none' }} className="nav-desktop-links">
-          {NAV_LINKS.map(({ label, href }) => (
+          {/* Offerings dropdown */}
+          <li>
+            <OfferingsDropdown />
+          </li>
+
+          {/* Top-level links */}
+          {TOP_NAV_LINKS.map(({ label, href }) => (
             <li key={label}>
-              <a
+              <Link
                 href={href}
                 style={{
-                  fontFamily: 'var(--font-ui)',
-                  fontSize: 14, fontWeight: 400,
-                  color: '#6B7280',
+                  fontFamily:     'var(--font-ui)',
+                  fontSize:       14,
+                  fontWeight:     400,
+                  color:          '#6B7280',
                   textDecoration: 'none',
-                  transition: 'color 200ms ease',
-                  position: 'relative',
+                  transition:     'color 200ms ease',
+                  position:       'relative',
                 }}
                 className="nav-link-item"
               >
                 {label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -108,23 +118,29 @@ export function Nav() {
           display: 'flex', flexDirection: 'column',
           paddingTop: 'var(--nav-h)', paddingBottom: 32,
         }}>
-          <nav style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '32px 24px', gap: 4 }}>
-            {NAV_LINKS.map(({ label, href }) => (
-              <a
+          <nav style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '32px 24px', gap: 0, overflowY: 'auto' }}>
+            {/* Offerings accordion */}
+            <OfferingsMobileAccordion onNavigate={() => setMenuOpen(false)} />
+
+            {/* Top-level links */}
+            {TOP_NAV_LINKS.map(({ label, href }) => (
+              <Link
                 key={label}
                 href={href}
                 onClick={() => setMenuOpen(false)}
                 style={{
-                  fontFamily: 'var(--font-ui)',
-                  fontSize: 20, fontWeight: 500,
-                  color: 'var(--color-ink)',
+                  fontFamily:     'var(--font-ui)',
+                  fontSize:       20,
+                  fontWeight:     500,
+                  color:          'var(--color-ink)',
                   textDecoration: 'none',
-                  padding: '12px 0',
-                  borderBottom: '1px solid var(--color-border)',
+                  padding:        '12px 0',
+                  borderBottom:   '1px solid var(--color-border)',
+                  display:        'block',
                 }}
               >
                 {label}
-              </a>
+              </Link>
             ))}
           </nav>
           <div style={{ padding: '0 24px', display: 'flex', flexDirection: 'column', gap: 10 }}>

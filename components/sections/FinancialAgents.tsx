@@ -20,7 +20,7 @@ const AGENTS = [
     ],
     impact:   'Reduced DSO, improved cash visibility, no manual reconciliation',
     cta:      'Learn more',
-    href:     '/agents/apar-matching',
+    href:     '#financial-agents',
     Mockup:   APARMockup,
   },
   {
@@ -35,7 +35,7 @@ const AGENTS = [
     ],
     impact:   'Improved cash flow, faster dispute closure, reduced collection costs',
     cta:      'Learn more',
-    href:     '/agents/payment-collection',
+    href:     '#financial-agents',
     Mockup:   PaymentCollectionMockup,
   },
   {
@@ -50,7 +50,7 @@ const AGENTS = [
     ],
     impact:   'Reduced revenue leakage, faster dispute resolution, no manual validation',
     cta:      'Learn more',
-    href:     '/agents/contract-compliance',
+    href:     '#financial-agents',
     Mockup:   ContractComplianceMockup,
   },
   {
@@ -65,7 +65,7 @@ const AGENTS = [
     ],
     impact:   'Faster underwriting, higher-quality pipeline, data-driven decisions',
     cta:      'Learn more',
-    href:     '/agents/reit-deal-qualifier',
+    href:     '#financial-agents',
     Mockup:   REITDealMockup,
   },
 ]

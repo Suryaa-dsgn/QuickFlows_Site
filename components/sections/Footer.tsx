@@ -9,11 +9,11 @@ const NAV_COLS = [
   {
     title: 'Platform',
     links: [
-      { label: 'How It Works',     href: '#how-it-works' },
-      { label: 'Workforce Agents', href: '#workforce-agents' },
-      { label: 'Financial Agents', href: '#financial-agents' },
-      { label: 'Industries',       href: '#industries' },
-      { label: 'Pricing',          href: '#pricing' },
+      { label: 'How It Works',     href: '/#how-it-works'      },
+      { label: 'Workforce Agents', href: '/solutions/workforce' },
+      { label: 'Financial Agents', href: '/solutions/financial' },
+      { label: 'Industries',       href: '/#industries'        },
+      { label: 'Pricing',          href: '/#pricing'           },
     ],
   },
   {

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import { Instrument_Serif, Geist } from 'next/font/google'
 import './globals.css'
-import { LenisProvider } from '@/components/providers/LenisProvider'
-import { Nav } from '@/components/nav/Nav'
+import { LenisProvider }   from '@/components/providers/LenisProvider'
+import { PageTransition }  from '@/components/providers/PageTransition'
+import { Nav }             from '@/components/nav/Nav'
 
 /* ── Fonts ── */
 const instrumentSerif = Instrument_Serif({
@@ -41,7 +42,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <LenisProvider>
           <Nav />
-          {children}
+          <PageTransition>
+            {children}
+          </PageTransition>
         </LenisProvider>
       </body>
     </html>
